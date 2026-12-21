@@ -7,7 +7,7 @@
   display: flex;
   min-height: 100vh;
   background: var(--app-bg);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
 }
 
 /* ── SIDEBAR ── */

@@ -13,7 +13,7 @@
   overflow-x: hidden;
   background: var(--home-ink);
   color: var(--home-paper);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
 }
 
 .home * {
@@ -205,7 +205,7 @@
 
 .home-hero h1,
 .home-section-heading h2 {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-weight: 700;
 }
 
@@ -338,7 +338,7 @@
 }
 
 .home-money-head strong {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: 18px;
 }
 
@@ -381,7 +381,7 @@
 
 .home-balance strong {
   color: var(--home-paper);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: clamp(30px, 9vw, 42px);
   letter-spacing: -0.04em;
 }
@@ -553,7 +553,7 @@
 
 .home-story-rail span {
   color: var(--home-lila);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: 14px;
   font-style: italic;
 }
@@ -717,7 +717,7 @@
 .home-value-row h3 {
   margin: 5px 0 7px;
   color: var(--home-ink);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: 20px;
 }
 
@@ -770,7 +770,7 @@
 }
 
 .home-sheet-head strong {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: 24px;
 }
 
@@ -914,7 +914,7 @@
 
 .home-plan-number {
   color: rgba(243, 238, 223, 0.33);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: 15px;
   font-style: italic;
 }
@@ -932,7 +932,7 @@
 .home-plan-name h3 {
   margin: 0;
   color: var(--home-paper);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: 22px;
 }
 
@@ -952,7 +952,7 @@
 
 .home-plan-price strong {
   color: var(--home-paper);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: 23px;
 }
 
@@ -1042,7 +1042,7 @@
 }
 
 .home-closing strong {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.25;
 }
@@ -1381,7 +1381,7 @@
   --home-line: rgba(255,255,255,0.09);
   background: var(--home-ink);
   color: #FFFFFF;
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
 }
 
 .home-hero-wrap {
@@ -1581,4 +1581,49 @@
   .home-section-heading h2 {
     font-size: 32px;
   }
+}
+/* Tipografía y superficies sin aspecto de plantilla (skill landing-aura, 2026-12-21).
+   Va al final para ganarle a los bloques anteriores sin reescribirlos. */
+.home-hero h1,
+.home-section-heading h2 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.home-hero h1 {
+  line-height: 1.08;
+}
+
+.home-hero h1 em {
+  color: inherit;
+}
+
+.home-hero-wrap,
+.home-pricing-section {
+  background-image: none;
+}
+
+.home-btn-primary {
+  background: var(--home-green);
+  color: #062B1F;
+  box-shadow: none;
+}
+
+.home-btn-primary:hover {
+  transform: none;
+  box-shadow: none;
+  filter: brightness(1.06);
+}
+
+.home-money-window::before,
+.home-simulator-sheet::before {
+  display: none;
+}
+
+.home-money-window {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.home-hero-wrap::after {
+  display: none;
 }

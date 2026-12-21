@@ -1,40 +1,41 @@
 @import "tailwindcss";
 
-/* ── Fuente de marca (self-hosted, cumple el CSP: font-src 'self') ── */
+/* ── Fuente de marca: Schibsted Grotesk (OFL, ver public/fonts/OFL-schibsted-grotesk.txt).
+   Self-hosted: el CSP de prod solo admite font-src 'self'. ── */
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/plus-jakarta-sans-400.woff2') format('woff2');
+  src: url('/fonts/schibsted-grotesk-400.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/plus-jakarta-sans-500.woff2') format('woff2');
+  src: url('/fonts/schibsted-grotesk-500.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/plus-jakarta-sans-600.woff2') format('woff2');
+  src: url('/fonts/schibsted-grotesk-600.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/plus-jakarta-sans-700.woff2') format('woff2');
+  src: url('/fonts/schibsted-grotesk-700.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('/fonts/plus-jakarta-sans-800.woff2') format('woff2');
+  src: url('/fonts/schibsted-grotesk-800.woff2') format('woff2');
 }
 
 /* ── DESIGN TOKENS ── */
@@ -101,7 +102,7 @@ html[data-app-theme='light'] body {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   background: #0F172A;
   color: #fff;

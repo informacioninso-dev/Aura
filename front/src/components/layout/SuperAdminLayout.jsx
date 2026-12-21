@@ -25,7 +25,7 @@ export default function SuperAdminLayout() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0F172A', fontFamily: "'Inter', system-ui, sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#0F172A', fontFamily: "'Schibsted Grotesk', system-ui, sans-serif" }}>
       <header style={{
         display: 'flex',
         alignItems: 'center',

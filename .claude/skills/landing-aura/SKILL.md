@@ -77,8 +77,11 @@ Frases y patrones prohibidos (marcan el texto como IA):
 - Nada de plantilla SaaS: ni rejilla de tarjetas iguales con ícono (más de 4 es
   señal clara), ni franja de cierre con CTA repetido, ni degradados de moda, ni
   indicadores falsos de "en vivo".
-- Colores y fuente de la app: tokens de `front/src/index.css`, Plus Jakarta Sans
-  **auto-hospedada** (`front/public/fonts/`). La CSP de prod bloquea fuentes,
+- Colores y fuente de la app: tokens de `front/src/index.css`, **Schibsted Grotesk**
+  **auto-hospedada** (`front/public/fonts/`). No volver a Plus Jakarta, Inter, DM Sans
+  ni Outfit: son las fuentes por defecto de las plantillas generadas.
+- Títulos con peso 700 y sin letras apretadas (tracking ≥ −0,015em); sin palabra
+  destacada en otro color ni degradados decorativos (botones, fondos, bordes). La CSP de prod bloquea fuentes,
   scripts e imágenes externas: nada de CDN.
 - Imágenes del producto: interfaz recreada en HTML con datos de ejemplo
   coherentes entre sí (el saldo del hero y el del simulador deben cuadrar).
