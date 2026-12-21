@@ -24,23 +24,23 @@ import './Home.css'
 const valueRows = [
   {
     icon: Wallet,
-    step: '01 / AHORA',
+    step: 'Ahora',
     title: '¿Cuánto me queda de verdad?',
     desc: 'Aura descuenta fijos, variables, cuotas y compromisos para mostrar el dinero realmente disponible.',
     tone: 'green',
   },
   {
     icon: BarChart3,
-    step: '02 / DESPUÉS',
+    step: 'Después',
     title: '¿Cómo vienen mis próximos meses?',
-    desc: 'La proyección convierte tu historial en una ruta clara, no en otra lista de movimientos pasados.',
+    desc: 'La proyección usa tu historial y tus gastos fijos para estimar con cuánto cierras cada mes.',
     tone: 'lila',
   },
   {
     icon: Calculator,
-    step: '03 / ANTES DE DECIDIR',
+    step: 'Antes de decidir',
     title: '¿Qué pasa si hago este gasto?',
-    desc: 'Simula una compra, un préstamo o un gasto de vida y compara tu saldo futuro antes de comprometerte.',
+    desc: 'Simula una compra, un préstamo o un gasto mensual nuevo y compara tu saldo futuro con y sin esa decisión.',
     tone: 'coral',
   },
 ]
@@ -48,44 +48,44 @@ const valueRows = [
 const pricingPlans = [
   {
     name: 'Gratis',
-    number: '01',
-    desc: 'Para ordenar el mes y probar decisiones sin pagar.',
-    price: 'Gratis',
+    desc: 'Para ordenar tu mes y probar decisiones sin pagar.',
+    price: '$0',
     period: '',
     featured: false,
     features: [
-      'Dashboard de ingresos y gastos',
-      'Gastos a cuotas y simulador',
-      'Proyección de 6 meses',
+      'Ingresos y gastos fijos, variables y a cuotas',
+      'Simulador y Dile a Aura',
+      'Proyección del próximo mes',
     ],
     cta: 'Crear cuenta gratis',
   },
   {
     name: 'Pro',
-    number: '02',
-    desc: 'Para ver más lejos y proyectar con más contexto.',
+    desc: 'Para ver cómo vienen tus próximos años.',
     price: '$2.99',
     period: '/ mes',
     featured: true,
     features: [
-      'Mira décadas adelante: hasta 40 años',
-      'Modos inteligente y conservador',
-      'Historial ampliado y cuentas con personas',
+      'Proyección hasta 40 años',
+      'Modos de proyección automático y conservador',
+      'Puntaje de salud financiera',
     ],
     cta: 'Elegir Pro',
   },
 ]
 
 const strengths = [
-  { icon: TrendingUp, title: 'Deja la duda de fin de mes', desc: 'Ve a dónde llega tu plata, mes a mes.' },
-  { icon: Calculator, title: 'Decide sin miedo', desc: 'Simula esa compra o préstamo antes de comprometerte.' },
-  { icon: Activity, title: 'Sabe cómo estás de un vistazo', desc: 'Un score de salud financiera claro, tipo banca.' },
-  { icon: AlertTriangle, title: 'Que no te agarre un mes en rojo', desc: 'Aura te avisa antes de que pase.' },
-  { icon: Layers, title: 'Tus gastos, sin el caos', desc: 'Fijos, variables y cuotas ordenados, con vista por mes.' },
-  { icon: Mic, title: 'Registra sin esfuerzo', desc: 'Dicta el gasto por voz o texto. Listo.' },
-  { icon: Upload, title: 'Arranca con lo que ya tienes', desc: 'Importa tu historial, sin empezar de cero.' },
-  { icon: Users, title: 'Cuentas claras con los demás', desc: 'Quién te debe y a quién le debes, siempre claro.' },
+  { icon: TrendingUp, title: 'Hasta dónde llega tu plata', desc: 'La proyección muestra con cuánto cierras cada mes.' },
+  { icon: Calculator, title: 'Simula antes de comprar', desc: 'Pago único, préstamo o un gasto mensual nuevo, contra tu saldo futuro.' },
+  { icon: AlertTriangle, title: 'Aviso de meses en rojo', desc: 'Si un mes proyectado cierra en negativo, lo ves con tiempo.' },
+  { icon: Layers, title: 'Cada gasto en su lugar', desc: 'Fijos, variables, puntuales y a cuotas, y puedes revisar cualquier mes.' },
+  { icon: Mic, title: 'Dile a Aura', desc: 'Escribe o dicta “gasté 12 en almuerzo y 3 en taxi” y se registran los dos.' },
+  { icon: Upload, title: 'Importa tu historial', desc: 'Sube tu estado de cuenta o tu planilla en Excel o CSV.' },
+  { icon: Users, title: 'Cuentas con personas', desc: 'Quién te debe, a quién le debes y cuánto falta.' },
+  { icon: Activity, title: 'Salud financiera (Pro)', desc: 'Un puntaje con lo que lo sube, lo que lo baja y consejos.' },
 ]
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
 export default function Home() {
   const { user } = useAuth()
@@ -96,6 +96,10 @@ export default function Home() {
   const accountLabel = isLoggedIn ? 'Mi perfil' : 'Ingresar'
   const simulatorTarget = isLoggedIn ? '/simulador' : '/registro'
   const logoTarget = isLoggedIn ? '/dashboard' : '/'
+  // Fechas del ejemplo relativas a hoy: un mes fijo escrito a mano envejece.
+  const hoy = new Date()
+  const mesEjemplo = `${MESES[hoy.getMonth()].replace(/^./, (c) => c.toUpperCase())} ${hoy.getFullYear()}`
+  const mesAjustado = MESES[(hoy.getMonth() + 3) % 12]
 
   return (
     <div className="home">
@@ -128,10 +132,6 @@ export default function Home() {
         <section className="home-hero-wrap">
           <div className="home-hero">
             <div className="home-hero-copy">
-              <div className="home-eyebrow">
-                <span />
-                Tus finanzas, sin adivinar
-              </div>
               <h1>
                 Antes de gastar,
                 <em> mira si te alcanza.</em>
@@ -149,25 +149,22 @@ export default function Home() {
                 </a>
               </div>
 
-              <div className="home-proof-line" aria-label="Beneficios de registro">
-                <span><Check size={14} /> Sin tarjeta</span>
-                <span><Check size={14} /> Listo en 2 minutos</span>
-                <span><Check size={14} /> Hecho para el celu</span>
-              </div>
+              <p className="home-proof-line">
+                <span><Check size={14} /> Crear la cuenta es gratis y no pide tarjeta.</span>
+              </p>
             </div>
 
             <div className="home-money-window" aria-label="Ejemplo del panorama financiero en Aura">
               <div className="home-money-head">
                 <div>
-                  <span className="home-money-kicker">RADAR DE TU DINERO</span>
-                  <strong>Julio 2026</strong>
+                  <span className="home-money-kicker">Tu mes</span>
+                  <strong>{mesEjemplo}</strong>
                 </div>
-                <span className="home-live"><i /> Actualizado</span>
               </div>
 
               <div className="home-balance">
                 <div>
-                  <span>Saldo disponible proyectado</span>
+                  <span>Te queda este mes</span>
                   <strong>$245.00</strong>
                   <small>Después de cubrir gastos y cuotas del mes</small>
                 </div>
@@ -193,35 +190,29 @@ export default function Home() {
                   <path className="home-chart-line is-decision" d="M0 121 C75 115 118 108 175 105 S290 95 350 86 S450 81 520 70" />
                   <circle className="home-chart-point" cx="175" cy="105" r="4" />
                 </svg>
-                <span className="home-chart-label is-first">HOY</span>
-                <span className="home-chart-label is-last">12 MESES</span>
+                <span className="home-chart-label is-first">Hoy</span>
+                <span className="home-chart-label is-last">En 12 meses</span>
               </div>
 
               <div className="home-decision">
                 <div className="home-decision-icon"><CalendarRange size={18} /></div>
                 <div>
-                  <span>Si haces una compra de $360.00 en 6 cuotas</span>
-                  <strong>Tu saldo sigue positivo, pero septiembre queda ajustado.</strong>
+                  <span>Si compras algo de $360 en 6 cuotas</span>
+                  <strong>Sigues en positivo, aunque en {mesAjustado} quedas justo.</strong>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="home-story-rail" aria-label="Lo que Aura muestra">
-            <div><span>01</span><strong>Lo que tienes hoy</strong></div>
-            <div><span>02</span><strong>Lo que viene después</strong></div>
-            <div><span>03</span><strong>El costo real de decidir</strong></div>
-          </div>
         </section>
 
         <section id="fortalezas" className="home-strengths">
           <div className="home-strengths-inner">
             <div className="home-section-heading">
               <div>
-                <span className="home-section-label">AURA ESTÁ DE TU LADO</span>
                 <h2>Cuidamos tu plata, para que tú vivas tranquilo.</h2>
               </div>
-              <p>No es una app más de gastos. Es la calma de tener el control, sin planillas ni estrés.</p>
+              <p>Registras lo que entra y lo que sale, y Aura hace las cuentas: lo que te queda, lo que viene y lo que te cuesta cada decisión.</p>
             </div>
 
             <div className="home-strengths-grid">
@@ -241,12 +232,9 @@ export default function Home() {
         <section id="como-funciona" className="home-value-section">
           <div className="home-section-heading">
             <div>
-              <span className="home-section-label">NO ES OTRO REGISTRO DE GASTOS</span>
-              <h2>Las tres respuestas que necesitas antes de mover tu dinero.</h2>
+              <h2>Tres preguntas antes de mover tu dinero</h2>
             </div>
-            <p>
-              Lo importante no es llenar cuadros. Es entender rápido qué puedes hacer con tu dinero.
-            </p>
+            <p>Aura las responde con lo que ya registraste.</p>
           </div>
 
           <div className="home-value-layout">
@@ -266,8 +254,8 @@ export default function Home() {
 
             <aside className="home-simulator-sheet">
               <div className="home-sheet-head">
-                <span>SIMULACIÓN / COMPRA GRANDE</span>
-                <strong>¿Puede mi plata con esto?</strong>
+                <span>Simulador</span>
+                <strong>¿Me alcanza para esto?</strong>
               </div>
               <div className="home-sheet-choice">
                 <span>Decisión</span>
@@ -296,7 +284,7 @@ export default function Home() {
                 </div>
               </div>
               <Link to={simulatorTarget} className="home-sheet-link">
-                Probar una decisión <ArrowRight size={16} />
+                Probar el simulador <ArrowRight size={16} />
               </Link>
             </aside>
           </div>
@@ -306,16 +294,14 @@ export default function Home() {
           <div className="home-pricing-inner">
             <div className="home-section-heading is-pricing">
               <div>
-                <span className="home-section-label">EMPIEZA SIN COMPROMETERTE</span>
                 <h2>Primero entiende tu mes. Luego decide si necesitas más.</h2>
               </div>
-              <p>El plan gratis ya te deja ordenar, proyectar y simular. Pro abre una mirada más larga.</p>
+              <p>Con Gratis registras todo, usas el simulador y ves cómo cierra el próximo mes. Pro proyecta hasta 40 años y suma el puntaje de salud financiera.</p>
             </div>
 
             <div className="home-plan-list">
               {pricingPlans.map((plan) => (
                 <article key={plan.name} className={`home-plan-row${plan.featured ? ' is-featured' : ''}`}>
-                  <span className="home-plan-number">{plan.number}</span>
                   <div className="home-plan-name">
                     <div>
                       {plan.featured && <Zap size={15} />}
@@ -339,18 +325,6 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="home-closing">
-              <div>
-                <BrandMark className="home-closing-mark" />
-                <div>
-                  <span>Tu plata más clara, desde hoy.</span>
-                  <strong>Empieza gratis. En 2 minutos ves tu plata clara.</strong>
-                </div>
-              </div>
-              <Link to={primaryTarget} className="home-btn-primary">
-                {primaryLabel} <ArrowRight size={17} />
-              </Link>
-            </div>
           </div>
         </section>
       </main>
@@ -365,8 +339,9 @@ export default function Home() {
           <span className="home-footer-legal">
             <Link to="/privacidad">Privacidad</Link>
             <Link to="/terminos">Términos</Link>
+            <Link to="/eliminar-cuenta">Eliminar cuenta</Link>
           </span>
-          <span>(c) {new Date().getFullYear()} Aura</span>
+          <span>© {hoy.getFullYear()} Aura · BINNSO</span>
         </div>
       </footer>
     </div>
