@@ -244,7 +244,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: 37px;
-  background: #0f172a;
+  background: #06182c;
   color: #ffffff;
   font-size: 12px;
 }
@@ -292,7 +292,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4ade80;
+  background: #3dcb9a;
 }
 
 .ap-chip b {
@@ -302,7 +302,7 @@
 .ap-chip em {
   font-style: normal;
   font-weight: 700;
-  color: #4ade80;
+  color: #3dcb9a;
 }
 
 .ap-bell {
@@ -319,8 +319,8 @@
 .ap-hero {
   padding: 13px;
   border-radius: 15px;
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(61, 203, 154, 0.25);
+  background: rgba(61, 203, 154, 0.08);
 }
 
 .ap-hero-top {
@@ -342,7 +342,7 @@
 }
 
 .ap-month svg {
-  color: #c487f6;
+  color: #5fd3b5;
 }
 
 .ap-hero-value {
@@ -351,7 +351,7 @@
   font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.4px;
-  color: #10b981;
+  color: #3dcb9a;
 }
 
 .ap-seg {
@@ -387,8 +387,8 @@
 .ap-pill {
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.13);
-  color: #10b981;
+  background: rgba(61, 203, 154, 0.13);
+  color: #3dcb9a;
   font-size: 10px;
   font-weight: 700;
 }
@@ -397,7 +397,7 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  color: #c487f6;
+  color: #5fd3b5;
   font-size: 10.5px;
   font-weight: 700;
 }
@@ -424,7 +424,7 @@
 }
 
 .ap-quick svg {
-  color: #c487f6;
+  color: #5fd3b5;
 }
 
 .ap-card {
@@ -477,7 +477,7 @@
 }
 
 .ap-proj b {
-  color: #c487f6;
+  color: #8fc1ee;
   font-size: 18px;
   font-weight: 800;
 }
@@ -496,7 +496,7 @@
 
 .ap-spark path {
   fill: none;
-  stroke: #c487f6;
+  stroke: #8fc1ee;
   stroke-width: 2.5;
 }
 
@@ -509,8 +509,8 @@
   align-items: flex-start;
   height: 64px;
   padding-top: 8px;
-  border-top: 1px solid rgba(196, 135, 246, 0.15);
-  background: #0f172a;
+  border-top: 1px solid rgba(95, 211, 181, 0.15);
+  background: #06182c;
 }
 
 .ap-tabs span {
@@ -525,7 +525,7 @@
 }
 
 .ap-tabs .is-on {
-  color: #c487f6;
+  color: #5fd3b5;
 }
 
 .ap-fab {
@@ -536,11 +536,11 @@
   height: 46px;
   margin-top: -24px;
   border-radius: 50%;
-  background: #8b5cf6;
-  color: #ffffff;
+  background: #04a781;
+  color: #001a35;
   font-size: 18px;
   font-style: normal;
-  box-shadow: 0 4px 12px rgba(196, 135, 246, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 /* Encabezado de sección */
