@@ -78,6 +78,19 @@ class SembrarCuentaDemoTests(TestCase):
         self.assertEqual(user.categorias.count(), 12)
         self.assertTrue(User.objects.get(pk=user.pk).check_password(PW))
 
+    def test_la_app_saluda_con_el_nombre_ficticio(self):
+        # La web y la app muestran `username`: no puede quedar la parte del correo.
+        self.assertEqual(self.sembrar().username, 'Andrea')
+
+    def test_refrescar_corrige_el_nombre_de_cuentas_viejas(self):
+        user = self.sembrar()
+        User.objects.filter(pk=user.pk).update(username='revision-test')
+        self.assertEqual(self.sembrar('--refrescar').username, 'Andrea')
+
+    def test_si_el_nombre_esta_ocupado_le_suma_un_numero(self):
+        User.objects.create_user(email='otra@binnso.com', username='andrea', password=PW)
+        self.assertEqual(self.sembrar().username, 'Andrea2')
+
     def test_no_pisa_una_cuenta_existente_sin_refrescar(self):
         self.sembrar()
         with self.assertRaises(CommandError):

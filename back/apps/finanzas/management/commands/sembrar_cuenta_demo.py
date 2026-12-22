@@ -99,6 +99,7 @@ class Command(BaseCommand):
             if user:
                 self._borrar_datos(user)
                 self.stdout.write(f'Datos anteriores de {email} borrados.')
+                self._poner_nombre(user, opts['nombre'])
             else:
                 user = self._crear_usuario(email, opts['nombre'], password)
                 self.stdout.write(f'Cuenta {email} creada.')
@@ -133,7 +134,7 @@ class Command(BaseCommand):
 
     def _crear_usuario(self, email, nombre, password):
         user = User.objects.create_user(
-            email=email, username=email.split('@')[0], password=password, first_name=nombre,
+            email=email, username=self._nombre_libre(nombre), password=password, first_name=nombre,
         )
         LegalAcceptance.objects.bulk_create([
             LegalAcceptance(user=user, document_type=doc, version=version, source='cuenta_demo')
@@ -143,6 +144,21 @@ class Command(BaseCommand):
             )
         ])
         return user
+
+    # La web y la app saludan con `username` ("Buenos días, Andrea"), no con
+    # first_name: es el "Nombre de usuario" del registro. Es único, así que si
+    # alguien real ya se llama así se le agrega un número.
+    @staticmethod
+    def _nombre_libre(nombre, excluir_pk=None):
+        candidato, n = nombre, 2
+        while User.objects.filter(username__iexact=candidato).exclude(pk=excluir_pk).exists():
+            candidato, n = f'{nombre}{n}', n + 1
+        return candidato
+
+    def _poner_nombre(self, user, nombre):
+        user.first_name = nombre
+        user.username = self._nombre_libre(nombre, excluir_pk=user.pk)
+        user.save(update_fields=['first_name', 'username'])
 
     @staticmethod
     def _version(setting):
