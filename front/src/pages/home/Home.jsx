@@ -2,18 +2,23 @@ import {
   Activity,
   AlertTriangle,
   ArrowRight,
-  BarChart3,
+  Bell,
   Calculator,
-  CalendarRange,
   Check,
-  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Coffee,
+  Grid2x2,
+  Home as HomeIcon,
   Layers,
   Mic,
+  Repeat,
+  ShoppingCart,
   TrendingUp,
   Upload,
   Users,
   Wallet,
-  Zap,
 } from 'lucide-react'
 import { Link } from 'react-router'
 
@@ -21,27 +26,18 @@ import BrandMark from '../../components/brand/BrandMark'
 import { useAuth } from '../../context/useAuth'
 import './Home.css'
 
-const valueRows = [
+const preguntas = [
   {
-    icon: Wallet,
-    step: 'Ahora',
     title: '¿Cuánto me queda de verdad?',
-    desc: 'Aura descuenta fijos, variables, cuotas y compromisos para mostrar el dinero realmente disponible.',
-    tone: 'green',
+    desc: 'Aura descuenta fijos, variables, cuotas y lo que le debes a alguien para mostrar el dinero que de verdad tienes este mes.',
   },
   {
-    icon: BarChart3,
-    step: 'Después',
     title: '¿Cómo vienen mis próximos meses?',
-    desc: 'La proyección usa tu historial y tus gastos fijos para estimar con cuánto cierras cada mes.',
-    tone: 'lila',
+    desc: 'La proyección usa tu historial y tus gastos fijos para estimar con cuánto cierras cada mes, y te avisa si alguno queda en rojo.',
   },
   {
-    icon: Calculator,
-    step: 'Antes de decidir',
     title: '¿Qué pasa si hago este gasto?',
     desc: 'Simula una compra, un préstamo o un gasto mensual nuevo y compara tu saldo futuro con y sin esa decisión.',
-    tone: 'coral',
   },
 ]
 
@@ -86,6 +82,96 @@ const strengths = [
 ]
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+const capitalizar = (texto) => texto.replace(/^./, (c) => c.toUpperCase())
+
+function saludo(hora) {
+  if (hora < 12) return 'Buenos días'
+  if (hora < 19) return 'Buenas tardes'
+  return 'Buenas noches'
+}
+
+/**
+ * Pantalla "Mi dinero" de la app móvil, copiada de DashboardScreen.jsx (textos,
+ * orden y colores de Aura_mobile/src/theme/theme.js). Los montos son los de la
+ * cuenta de prueba (sembrar_cuenta_demo): sueldo 1,200 y gastos 812.40.
+ * Si cambia esa pantalla en la app, actualizar esta copia.
+ */
+function AppPhone({ hoy }) {
+  const mes = `${capitalizar(MESES[hoy.getMonth()].slice(0, 3))} ${String(hoy.getFullYear()).slice(2)}`
+  const mesCierre = MESES[(hoy.getMonth() + 6) % 12]
+  return (
+    <div className="home-phone" aria-label="Pantalla Mi dinero de la app Aura con datos de ejemplo">
+      <div className="home-phone-screen" aria-hidden="true">
+        <div className="ap-status"><span>9:41</span><span>5G</span></div>
+        <div className="ap-content">
+          <div className="ap-header">
+            <div>
+              <strong className="ap-greeting">{saludo(hoy.getHours())}, Andrea</strong>
+              <span className="ap-chip"><i className="ap-chip-dot" /><b>74</b><em>Saludable</em></span>
+            </div>
+            <span className="ap-bell"><Bell size={16} /></span>
+          </div>
+
+          <div className="ap-hero">
+            <div className="ap-hero-top">
+              <span>Te queda este mes</span>
+              <span className="ap-month"><ChevronLeft size={14} />{mes}<ChevronRight size={14} /></span>
+            </div>
+            <strong className="ap-hero-value">$387.60</strong>
+            <div className="ap-seg">
+              <i style={{ width: '58.5%', background: '#F87171' }} />
+              <i style={{ width: '4.2%', background: '#FB923C' }} />
+              <i style={{ width: '5%', background: '#FCA5A5' }} />
+            </div>
+            <div className="ap-legend">
+              <span>Entró <b>$1,200.00</b></span>
+              <span>Gastaste <b>$812.40</b> (68%)</span>
+            </div>
+            <div className="ap-hero-foot">
+              <span className="ap-pill">Vas bien: ahorras el 32%</span>
+              <span className="ap-link">Ver detalle <ChevronDown size={12} /></span>
+            </div>
+          </div>
+
+          <div className="ap-quick">
+            <span><Coffee size={17} />Gasto de hoy</span>
+            <span><Repeat size={17} />Gasto fijo</span>
+            <span><Activity size={17} />Gasto variable</span>
+            <span><Wallet size={17} />Ingreso</span>
+          </div>
+
+          <div className="ap-card ap-row">
+            <span className="ap-row-icon">🐭</span>
+            <div>
+              <strong>Cuentas con personas</strong>
+              <small>Te deben $25.00 · Debes $15.00</small>
+            </div>
+            <ChevronRight size={16} className="ap-faint" />
+          </div>
+
+          <div className="ap-card">
+            <div className="ap-card-head">
+              <strong>Si sigues así</strong>
+              <span className="ap-link">Ver y simular ›</span>
+            </div>
+            <div className="ap-proj"><b>$4,180.00</b><small>al cierre de {mesCierre}</small></div>
+            <svg viewBox="0 0 300 40" preserveAspectRatio="none" className="ap-spark">
+              <path d="M0 34 L43 31 L86 27 L129 23 L171 18 L214 13 L257 9 L300 5" />
+            </svg>
+          </div>
+        </div>
+
+        <div className="ap-tabs">
+          <span className="is-on"><HomeIcon size={19} />Mi dinero</span>
+          <span><Wallet size={19} />Lo ganado</span>
+          <span className="ap-fab-wrap"><i className="ap-fab">✦</i>Dile a Aura</span>
+          <span><ShoppingCart size={19} />Lo gastado</span>
+          <span><Grid2x2 size={19} />Más</span>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Home() {
   const { user } = useAuth()
@@ -98,8 +184,7 @@ export default function Home() {
   const logoTarget = isLoggedIn ? '/dashboard' : '/'
   // Fechas del ejemplo relativas a hoy: un mes fijo escrito a mano envejece.
   const hoy = new Date()
-  const mesEjemplo = `${MESES[hoy.getMonth()].replace(/^./, (c) => c.toUpperCase())} ${hoy.getFullYear()}`
-  const mesAjustado = MESES[(hoy.getMonth() + 3) % 12]
+  const mesSaldoMasBajo = MESES[(hoy.getMonth() + 4) % 12]
 
   return (
     <div className="home">
@@ -107,10 +192,7 @@ export default function Home() {
         <div className="home-nav-inner">
           <Link to={logoTarget} className="home-brand">
             <BrandMark className="home-brand-mark" />
-            <span className="home-brand-copy">
-              <strong>AURA</strong>
-              <small>Tu plata más clara</small>
-            </span>
+            <strong>Aura</strong>
           </Link>
 
           <div className="home-nav-jumps" aria-label="Contenido de la página">
@@ -121,7 +203,7 @@ export default function Home() {
 
           <div className="home-nav-actions">
             <Link to={accountTarget} className="home-btn-quiet">{accountLabel}</Link>
-            <Link to={primaryTarget} className="home-btn-nav">
+            <Link to={primaryTarget} className="home-btn-primary is-small">
               {isLoggedIn ? 'Abrir Aura' : 'Crear cuenta'}
             </Link>
           </div>
@@ -129,97 +211,39 @@ export default function Home() {
       </nav>
 
       <main>
-        <section className="home-hero-wrap">
-          <div className="home-hero">
-            <div className="home-hero-copy">
-              <h1>
-                Antes de gastar,
-                <em> mira si te alcanza.</em>
-              </h1>
-              <p className="home-hero-desc">
-                Organiza ingresos, gastos y cuotas, y mira cómo cambia tu plata si tomas esa decisión.
-              </p>
-
-              <div className="home-hero-actions">
-                <Link to={primaryTarget} className="home-btn-primary">
-                  {primaryLabel} <ArrowRight size={17} />
-                </Link>
-                <a href="#como-funciona" className="home-btn-text">
-                  Ver cómo funciona
-                </a>
-              </div>
-
-              <p className="home-proof-line">
-                <span><Check size={14} /> Crear la cuenta es gratis y no pide tarjeta.</span>
-              </p>
+        <section className="home-hero">
+          <div className="home-hero-copy">
+            <h1>Antes de gastar, mira si te alcanza.</h1>
+            <p className="home-hero-desc">
+              Registra tus ingresos, gastos y cuotas, y mira cómo cambia tu plata si tomas esa decisión.
+            </p>
+            <div className="home-hero-actions">
+              <Link to={primaryTarget} className="home-btn-primary">
+                {primaryLabel} <ArrowRight size={17} />
+              </Link>
+              <a href="#como-funciona" className="home-btn-outline">Ver cómo funciona</a>
             </div>
-
-            <div className="home-money-window" aria-label="Ejemplo del panorama financiero en Aura">
-              <div className="home-money-head">
-                <div>
-                  <span className="home-money-kicker">Tu mes</span>
-                  <strong>{mesEjemplo}</strong>
-                </div>
-              </div>
-
-              <div className="home-balance">
-                <div>
-                  <span>Te queda este mes</span>
-                  <strong>$245.00</strong>
-                  <small>Después de cubrir gastos y cuotas del mes</small>
-                </div>
-                <span className="home-health">Saludable</span>
-              </div>
-
-              <div className="home-chart-head">
-                <div>
-                  <span className="home-chart-dot is-green" />
-                  Sin hacer la compra
-                </div>
-                <div>
-                  <span className="home-chart-dot is-lila" />
-                  Incluyendo la compra
-                </div>
-              </div>
-
-              <div className="home-chart" aria-hidden="true">
-                <svg viewBox="0 0 520 150" preserveAspectRatio="none">
-                  <path className="home-chart-grid" d="M0 25H520M0 75H520M0 125H520M104 0V150M208 0V150M312 0V150M416 0V150" />
-                  <path className="home-chart-area" d="M0 121 C75 109 118 88 175 77 S290 58 350 38 S450 22 520 8 V150 H0 Z" />
-                  <path className="home-chart-line is-base" d="M0 121 C75 109 118 88 175 77 S290 58 350 38 S450 22 520 8" />
-                  <path className="home-chart-line is-decision" d="M0 121 C75 115 118 108 175 105 S290 95 350 86 S450 81 520 70" />
-                  <circle className="home-chart-point" cx="175" cy="105" r="4" />
-                </svg>
-                <span className="home-chart-label is-first">Hoy</span>
-                <span className="home-chart-label is-last">En 12 meses</span>
-              </div>
-
-              <div className="home-decision">
-                <div className="home-decision-icon"><CalendarRange size={18} /></div>
-                <div>
-                  <span>Si compras algo de $360 en 6 cuotas</span>
-                  <strong>Sigues en positivo, aunque en {mesAjustado} quedas justo.</strong>
-                </div>
-              </div>
-            </div>
+            <p className="home-hero-note"><Check size={14} /> Crear la cuenta es gratis y no pide tarjeta.</p>
           </div>
 
+          <div className="home-hero-visual">
+            <div className="home-hero-block" aria-hidden="true" />
+            <AppPhone hoy={hoy} />
+          </div>
         </section>
 
         <section id="fortalezas" className="home-strengths">
-          <div className="home-strengths-inner">
-            <div className="home-section-heading">
-              <div>
-                <h2>Cuidamos tu plata, para que tú vivas tranquilo.</h2>
-              </div>
+          <div className="home-inner">
+            <div className="home-heading">
+              <h2>Cuidamos tu plata, para que tú vivas tranquilo.</h2>
               <p>Registras lo que entra y lo que sale, y Aura hace las cuentas: lo que te queda, lo que viene y lo que te cuesta cada decisión.</p>
             </div>
 
-            <div className="home-strengths-grid">
+            <div className="home-strengths-list">
               {strengths.map((item) => (
                 <article key={item.title} className="home-strength">
-                  <div className="home-strength-icon"><item.icon size={18} /></div>
-                  <div className="home-strength-copy">
+                  <item.icon size={18} className="home-strength-icon" aria-hidden="true" />
+                  <div>
                     <h3>{item.title}</h3>
                     <p>{item.desc}</p>
                   </div>
@@ -229,84 +253,52 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="como-funciona" className="home-value-section">
-          <div className="home-section-heading">
+        <section id="como-funciona" className="home-questions">
+          <div className="home-inner home-questions-layout">
             <div>
               <h2>Tres preguntas antes de mover tu dinero</h2>
-            </div>
-            <p>Aura las responde con lo que ya registraste.</p>
-          </div>
-
-          <div className="home-value-layout">
-            <div className="home-value-list">
-              {valueRows.map((item) => (
-                <article key={item.title} className={`home-value-row is-${item.tone}`}>
-                  <div className="home-value-icon"><item.icon size={21} /></div>
-                  <div>
-                    <span>{item.step}</span>
+              <ol className="home-questions-list">
+                {preguntas.map((item) => (
+                  <li key={item.title}>
                     <h3>{item.title}</h3>
                     <p>{item.desc}</p>
-                  </div>
-                  <ArrowRight className="home-value-arrow" size={18} />
-                </article>
-              ))}
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            <aside className="home-simulator-sheet">
-              <div className="home-sheet-head">
-                <span>Simulador</span>
-                <strong>¿Me alcanza para esto?</strong>
-              </div>
-              <div className="home-sheet-choice">
-                <span>Decisión</span>
-                <strong>Computadora para trabajar</strong>
-                <small>$900.00 a 12 meses</small>
-              </div>
-              <dl className="home-sheet-numbers">
-                <div>
-                  <dt>Sin la compra</dt>
-                  <dd>$245.00</dd>
-                </div>
-                <div>
-                  <dt>Con la compra</dt>
-                  <dd>$160.00</dd>
-                </div>
-                <div>
-                  <dt>Cuota estimada</dt>
-                  <dd>-$85.00</dd>
-                </div>
+            <aside className="home-sim" aria-label="Ejemplo del simulador">
+              <span className="home-sim-kicker">Simulador</span>
+              <strong className="home-sim-title">Computadora para trabajar</strong>
+              <span className="home-sim-sub">$900.00 en 12 cuotas</span>
+              <dl className="home-sim-numbers">
+                <div><dt>Te queda sin la compra</dt><dd>$387.60</dd></div>
+                <div><dt>Cuota estimada</dt><dd className="is-out">-$82.00</dd></div>
+                <div><dt>Te queda con la compra</dt><dd className="is-in">$305.60</dd></div>
               </dl>
-              <div className="home-sheet-verdict">
+              <p className="home-sim-verdict">
                 <Check size={16} />
-                <div>
-                  <strong>Cabe, con margen ajustado</strong>
-                  <span>Mantienes saldo positivo durante los 12 meses.</span>
-                </div>
-              </div>
-              <Link to={simulatorTarget} className="home-sheet-link">
+                <span>Te alcanza. Tu saldo más bajo sería $305.60 en {mesSaldoMasBajo}.</span>
+              </p>
+              <Link to={simulatorTarget} className="home-sim-link">
                 Probar el simulador <ArrowRight size={16} />
               </Link>
             </aside>
           </div>
         </section>
 
-        <section id="planes" className="home-pricing-section">
-          <div className="home-pricing-inner">
-            <div className="home-section-heading is-pricing">
-              <div>
-                <h2>Primero entiende tu mes. Luego decide si necesitas más.</h2>
-              </div>
+        <section id="planes" className="home-pricing">
+          <div className="home-inner">
+            <div className="home-heading">
+              <h2>Primero entiende tu mes. Luego decide si necesitas más.</h2>
               <p>Con Gratis registras todo, usas el simulador y ves cómo cierra el próximo mes. Pro proyecta hasta 40 años y suma el puntaje de salud financiera.</p>
             </div>
 
-            <div className="home-plan-list">
+            <div className="home-plans">
               {pricingPlans.map((plan) => (
-                <article key={plan.name} className={`home-plan-row${plan.featured ? ' is-featured' : ''}`}>
-                  <div className="home-plan-name">
-                    <div>
-                      {plan.featured && <Zap size={15} />}
-                      <h3>{plan.name}</h3>
-                    </div>
+                <article key={plan.name} className={`home-plan${plan.featured ? ' is-featured' : ''}`}>
+                  <div className="home-plan-top">
+                    <h3>{plan.name}</h3>
                     <p>{plan.desc}</p>
                   </div>
                   <div className="home-plan-price">
@@ -315,25 +307,27 @@ export default function Home() {
                   </div>
                   <ul>
                     {plan.features.map((feature) => (
-                      <li key={feature}><CheckCircle2 size={14} /> {feature}</li>
+                      <li key={feature}><Check size={15} /> {feature}</li>
                     ))}
                   </ul>
-                  <Link to={isLoggedIn ? '/planes' : '/registro'} className={plan.featured ? 'home-plan-cta is-featured' : 'home-plan-cta'}>
+                  <Link
+                    to={isLoggedIn ? '/planes' : '/registro'}
+                    className={plan.featured ? 'home-btn-primary' : 'home-btn-outline'}
+                  >
                     {plan.cta} <ArrowRight size={15} />
                   </Link>
                 </article>
               ))}
             </div>
-
           </div>
         </section>
       </main>
 
       <footer className="home-footer">
-        <div className="home-footer-inner">
+        <div className="home-inner home-footer-inner">
           <Link to={logoTarget} className="home-brand is-footer">
             <BrandMark className="home-brand-mark" />
-            <span className="home-brand-copy"><strong>AURA</strong></span>
+            <strong>Aura</strong>
           </Link>
           <span>Aura no reemplaza asesoría financiera profesional.</span>
           <span className="home-footer-legal">
