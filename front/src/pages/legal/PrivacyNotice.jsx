@@ -5,7 +5,6 @@ import LegalShell, { LEGAL_EMAIL, LEGAL_OPERATOR } from './LegalShell'
 export default function PrivacyNotice() {
   return (
     <LegalShell
-      eyebrow="TU INFORMACIÓN, SIN LETRA PEQUEÑA"
       title="Aviso de Privacidad"
       summary="Aquí explicamos qué datos usa Aura, para qué los necesita y cómo puedes ejercer control sobre ellos."
     >

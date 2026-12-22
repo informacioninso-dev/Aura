@@ -5,7 +5,6 @@ import LegalShell, { LEGAL_EMAIL } from './LegalShell'
 export default function DeleteAccount() {
   return (
     <LegalShell
-      eyebrow="TU CUENTA, TU DECISIÓN"
       title="Eliminar tu cuenta de Aura"
       summary="Puedes borrar tu cuenta y tus datos cuando quieras, desde la app, desde la web o por correo."
     >
@@ -32,7 +31,7 @@ export default function DeleteAccount() {
       </section>
 
       <section>
-        <h2>Que se elimina y que se conserva</h2>
+        <h2>Qué se elimina y qué se conserva</h2>
         <ul>
           <li>Se eliminan de inmediato: tu correo, nombre de usuario, foto, contraseña, ingresos, gastos, cuotas, cuentas con personas, categorías, presupuestos, simulaciones, notificaciones y aceptaciones legales.</li>
           <li>Se conservan, sin datos que te identifiquen, los registros de pagos realizados, por obligaciones contables y tributarias.</li>

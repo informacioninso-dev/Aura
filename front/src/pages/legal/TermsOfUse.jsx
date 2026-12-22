@@ -3,12 +3,11 @@ import LegalShell, { LEGAL_EMAIL } from './LegalShell'
 export default function TermsOfUse() {
   return (
     <LegalShell
-      eyebrow="ANTES DE DECIDIR"
       title="Términos de Uso"
       summary="Aura organiza información y muestra escenarios. La decisión final siempre necesita tu criterio y datos correctos."
     >
       <section>
-        <h2>1. Que es Aura</h2>
+        <h2>1. Qué es Aura</h2>
         <p>
           Aura es una herramienta de organización financiera personal. Registra la información que
           proporcionas y genera balances, proyecciones y simulaciones para ayudarte a comprender
@@ -20,7 +19,7 @@ export default function TermsOfUse() {
         <h2>2. Descargo financiero</h2>
         <p>
           Aura no reemplaza asesoría financiera, contable, tributaria, legal ni de inversión. Sus
-          resultados son estimaciones, no garantias ni recomendaciones personalizadas. Antes de una
+          resultados son estimaciones, no garantías ni recomendaciones personalizadas. Antes de una
           decisión importante debes revisar el escenario, considerar riesgos que la aplicación no
           conoce y, cuando corresponda, consultar a un profesional calificado.
         </p>
@@ -67,7 +66,7 @@ export default function TermsOfUse() {
       </section>
 
       <section>
-        <h2>7. Privacidad, terminacion y ley aplicable</h2>
+        <h2>7. Privacidad, terminación y ley aplicable</h2>
         <p>
           El tratamiento de datos se explica en el <a href="/privacidad">Aviso de Privacidad</a>.
           Podemos restringir una cuenta por incumplimiento, riesgo de seguridad o exigencia legal.

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
 
 import { AuthProvider } from './context/AuthContext'
 import Home from './pages/home/Home'
+import { getPreferredTheme } from './utils/theme'
 
 const AppLayout = lazy(() => import('./components/layout/AppLayout'))
 const SuperAdminLayout = lazy(() => import('./components/layout/SuperAdminLayout'))
@@ -26,7 +27,11 @@ const PrivacyNotice = lazy(() => import('./pages/legal/PrivacyNotice'))
 const TermsOfUse = lazy(() => import('./pages/legal/TermsOfUse'))
 const DeleteAccount = lazy(() => import('./pages/legal/DeleteAccount'))
 
+// Páginas públicas: siempre claras, como la landing. Dentro de la app, el tema elegido.
+const RUTAS_PUBLICAS = ['/', '/login', '/registro', '/forgot-password', '/reset-password', '/privacidad', '/terminos', '/eliminar-cuenta', '/pago/resultado']
+
 function AppBootFallback() {
+  const claro = RUTAS_PUBLICAS.includes(window.location.pathname) || getPreferredTheme() === 'light'
   return (
     <div
       style={{
@@ -34,7 +39,7 @@ function AppBootFallback() {
         display: 'grid',
         placeItems: 'center',
         padding: 24,
-        background: 'radial-gradient(circle at top, rgba(var(--app-accent-rgb),0.12), rgba(6,24,44,1) 45%)',
+        background: claro ? '#F3F6F5' : '#06182C',
       }}
     >
       <div style={{ textAlign: 'center' }}>
@@ -43,13 +48,13 @@ function AppBootFallback() {
             width: 36,
             height: 36,
             borderRadius: '50%',
-            border: '3px solid rgba(255,255,255,0.16)',
-            borderTopColor: 'var(--app-accent)',
+            border: `3px solid ${claro ? '#DDE5E2' : 'rgba(255,255,255,0.16)'}`,
+            borderTopColor: claro ? '#007480' : '#5FD3B5',
             margin: '0 auto 10px',
             animation: 'app-loader-spin 0.8s linear infinite',
           }}
         />
-        <p style={{ color: 'rgba(255,255,255,0.70)', fontSize: 14 }}>Cargando Aura...</p>
+        <p style={{ color: claro ? '#4A5B6E' : 'rgba(255,255,255,0.70)', fontSize: 14 }}>Cargando Aura...</p>
       </div>
     </div>
   )
