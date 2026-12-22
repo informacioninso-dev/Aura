@@ -30,6 +30,17 @@ export default function DeleteAccount() {
         </p>
       </section>
 
+      <section id="borrar-datos">
+        <h2>Borrar solo algunos datos, sin eliminar la cuenta</h2>
+        <p>
+          Cada registro se borra por separado, en la app o en la web: abre la sección (Lo ganado, Lo gastado,
+          Gastos a cuotas, Cuentas con personas o Presupuesto), elige el registro y toca <strong>Eliminar</strong>.
+          Se borra de inmediato. Si prefieres que lo hagamos nosotros, escribe a
+          {' '}<a href={`mailto:${LEGAL_EMAIL}?subject=Borrar%20datos%20de%20Aura`}>{LEGAL_EMAIL}</a> desde el
+          correo de tu cuenta, diciendo qué datos quieres borrar. Lo atendemos en un plazo máximo de 15 días.
+        </p>
+      </section>
+
       <section>
         <h2>Qué se elimina y qué se conserva</h2>
         <ul>
