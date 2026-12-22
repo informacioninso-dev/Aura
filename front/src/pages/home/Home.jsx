@@ -164,7 +164,7 @@ function AppPhone({ hoy }) {
         <div className="ap-tabs">
           <span className="is-on"><HomeIcon size={19} />Mi dinero</span>
           <span><Wallet size={19} />Lo ganado</span>
-          <span className="ap-fab-wrap"><i className="ap-fab">✦</i>Dile a Aura</span>
+          <span className="ap-fab-wrap"><i className="ap-fab"><Mic size={20} strokeWidth={2.2} /></i>Dile a Aura</span>
           <span><ShoppingCart size={19} />Lo gastado</span>
           <span><Grid2x2 size={19} />Más</span>
         </div>
