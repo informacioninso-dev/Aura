@@ -83,8 +83,7 @@ export default function Registro() {
       <div className="auth-box">
         <Link to={brandTarget} className="auth-logo auth-logo-link" aria-label={user ? 'Ir a Mi dinero' : 'Volver al inicio'}>
           <BrandMark className="auth-logo-icon" />
-          <div className="auth-logo-name">AURA</div>
-          <div className="auth-logo-tag">Tu plata clara, hoy y en los próximos meses.</div>
+          <div className="auth-logo-name">Aura</div>
         </Link>
 
         <div className="auth-card">

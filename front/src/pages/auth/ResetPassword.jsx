@@ -88,15 +88,14 @@ export default function ResetPassword() {
       <div className="auth-box">
         <Link to={brandTarget} className="auth-logo auth-logo-link" aria-label={user ? 'Ir a Mi dinero' : 'Volver al inicio'}>
           <BrandMark className="auth-logo-icon" />
-          <div className="auth-logo-name">AURA</div>
-          <div className="auth-logo-tag">Crea una contraseña nueva.</div>
+          <div className="auth-logo-name">Aura</div>
         </Link>
 
         <div className="auth-card">
           <h2 className="auth-title">Restablecer contraseña</h2>
           {error && <div className="auth-error">{error}</div>}
           {success && (
-            <div className="auth-error" style={{ background: 'rgba(16,185,129,0.12)', borderColor: 'rgba(16,185,129,0.4)', color: '#10B981' }}>
+            <div className="auth-success">
               {success}
             </div>
           )}

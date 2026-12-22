@@ -54,8 +54,7 @@ export default function Login() {
       <div className="auth-box">
         <Link to={brandTarget} className="auth-logo auth-logo-link" aria-label={user ? 'Ir a Mi dinero' : 'Volver al inicio'}>
           <BrandMark className="auth-logo-icon" />
-          <div className="auth-logo-name">AURA</div>
-          <div className="auth-logo-tag">Tu plata clara, hoy y en los próximos meses.</div>
+          <div className="auth-logo-name">Aura</div>
         </Link>
 
         <div className="auth-card">
@@ -92,7 +91,7 @@ export default function Login() {
                 </button>
               </div>
               <div style={{ marginTop: 8, textAlign: 'right' }}>
-                <Link to="/forgot-password" style={{ fontSize: 12, color: '#C487F6', textDecoration: 'none' }}>
+                <Link to="/forgot-password" className="auth-inline-link">
                   Olvidé mi contraseña
                 </Link>
               </div>

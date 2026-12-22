@@ -53,8 +53,7 @@ export default function ForgotPassword() {
       <div className="auth-box">
         <Link to={brandTarget} className="auth-logo auth-logo-link" aria-label={user ? 'Ir a Mi dinero' : 'Volver al inicio'}>
           <BrandMark className="auth-logo-icon" />
-          <div className="auth-logo-name">AURA</div>
-          <div className="auth-logo-tag">Recupera el acceso de forma segura.</div>
+          <div className="auth-logo-name">Aura</div>
         </Link>
 
         <div className="auth-card">
@@ -62,7 +61,7 @@ export default function ForgotPassword() {
 
           {error && <div className="auth-error">{error}</div>}
           {success && (
-            <div className="auth-error" style={{ background: 'rgba(16,185,129,0.12)', borderColor: 'rgba(16,185,129,0.4)', color: '#10B981' }}>
+            <div className="auth-success">
               {success}
             </div>
           )}
