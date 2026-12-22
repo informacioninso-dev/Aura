@@ -148,7 +148,7 @@ def _banda(score):
     if score >= 60:
         return {'clave': 'estable', 'label': 'Estable', 'color': '#A3E635'}
     if score >= 40:
-        return {'clave': 'fragil', 'label': 'Fragil', 'color': '#FBBF24'}
+        return {'clave': 'fragil', 'label': 'Frágil', 'color': '#FBBF24'}
     return {'clave': 'riesgo', 'label': 'En riesgo', 'color': '#F87171'}
 
 
