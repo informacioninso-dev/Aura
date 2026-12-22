@@ -29,7 +29,7 @@ function CuotasRing({ pagadas, total }) {
   const radius = (size - stroke) / 2
   const circ = 2 * Math.PI * radius
   const ratio = total > 0 ? Math.min(1, Math.max(0, pagadas / total)) : 0
-  const color = ratio >= 1 ? 'var(--app-green)' : 'var(--app-lila)'
+  const color = ratio >= 1 ? 'var(--app-green)' : 'var(--app-accent)'
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ flexShrink: 0 }}>
       <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(var(--app-ink-rgb),0.10)" strokeWidth={stroke} />
@@ -449,7 +449,7 @@ export default function Diferidos({ embedded = false, autoNew = false }) {
                           </div>
                         </td>
                         <td className="table-amount">${formatAmount(item.totalValue)}</td>
-                        <td className="table-amount" style={{ color: 'var(--app-lila)' }}>${formatAmount(item.monthlyValue)}</td>
+                        <td className="table-amount" style={{ color: 'var(--app-accent)' }}>${formatAmount(item.monthlyValue)}</td>
                         <td>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                             <CuotasRing
@@ -465,7 +465,7 @@ export default function Diferidos({ embedded = false, autoNew = false }) {
                               <button
                                 className="btn-icon"
                                 title="Pagar el resto"
-                                style={{ color: 'var(--app-lila)' }}
+                                style={{ color: 'var(--app-accent)' }}
                                 onClick={() => openPay(item)}
                               >
                                 <Wallet size={15} />
@@ -592,7 +592,7 @@ export default function Diferidos({ embedded = false, autoNew = false }) {
                   max={DATE_INPUT_MAX}
                   value={form.fecha_fin}
                   onChange={(event) => setForm({ ...form, fecha_fin: event.target.value })}
-                  style={form.fecha_fin ? { borderColor: 'rgba(196,135,246,0.40)' } : {}}
+                  style={form.fecha_fin ? { borderColor: 'rgba(var(--app-accent-rgb),0.40)' } : {}}
                 />
               </div>
             </div>
@@ -609,8 +609,8 @@ export default function Diferidos({ embedded = false, autoNew = false }) {
                 marginBottom: 8,
                 padding: '10px 12px',
                 borderRadius: 12,
-                border: '1px solid rgba(196,135,246,0.18)',
-                background: 'rgba(196,135,246,0.06)',
+                border: '1px solid rgba(var(--app-accent-rgb),0.18)',
+                background: 'rgba(var(--app-accent-rgb),0.06)',
                 fontSize: 13,
                 color: 'rgba(var(--app-ink-rgb),0.72)',
               }}

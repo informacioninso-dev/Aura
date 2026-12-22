@@ -68,7 +68,7 @@ export default function ProjectionChartCanvas({
         <ReferenceLine y={0} stroke="rgba(248,113,113,0.35)" strokeDasharray="4 3" />
         <Tooltip
           content={renderTooltip}
-          contentStyle={{ background: 'var(--app-popover)', border: '1px solid rgba(196,135,246,0.2)', borderRadius: 12 }}
+          contentStyle={{ background: 'var(--app-popover)', border: '1px solid rgba(var(--app-accent-rgb),0.2)', borderRadius: 12 }}
           labelStyle={{ color: 'var(--app-text)', marginBottom: 6, fontWeight: 700 }}
         />
         {(!compact || full) && <Legend content={renderLegend} />}

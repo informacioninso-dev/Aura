@@ -50,8 +50,7 @@ export default function Sidebar({ isOpen, onClose, theme, onThemeToggle }) {
       <NavLink to="/dashboard" className="sidebar-logo" onClick={handleNavClick}>
         <BrandMark className="sidebar-logo-icon" />
         <div>
-          <div className="sidebar-logo-name">AURA</div>
-          <div className="sidebar-logo-tag">Tus finanzas</div>
+          <div className="sidebar-logo-name">Aura</div>
         </div>
         <button
           className="sidebar-close-btn"

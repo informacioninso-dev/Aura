@@ -54,7 +54,7 @@ export default function AppLayout() {
         </button>
         <div className="mobile-logo">
           <BrandMark className="sidebar-logo-icon" />
-          <span className="sidebar-logo-name">AURA</span>
+          <span className="sidebar-logo-name">Aura</span>
         </div>
         <div style={{ width: 44 }} />
       </header>

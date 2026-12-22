@@ -40,34 +40,47 @@
 
 /* ── DESIGN TOKENS ── */
 :root {
-  --dark:       #0F172A;
-  --dark-2:     #1A2540;
-  --dark-3:     #1E2D4A;
-  --green:      #10B981;
-  --green-glow: rgba(16,185,129,0.25);
-  --lila:       #C487F6;
-  --lila-glow:  rgba(196,135,246,0.25);
+  /* Paleta del logo (desde 2026-12-22): azul marino #001A35, verde #04A781 y
+     petróleo #007480. Antes: pizarra #0F172A + lila #C487F6 + esmeralda, los colores
+     por defecto de Tailwind, que hacían ver la app "generada". El rojo NO cambió
+     (lo pidió el usuario). */
+  --dark:       #06182C;
+  --dark-2:     #0E2540;
+  --dark-3:     #14304F;
+  --green:      #3DCB9A;
+  --green-glow: rgba(61,203,154,0.25);
+  --lila:       #5FD3B5;
+  --lila-glow:  rgba(95,211,181,0.25);
   --cream:      #F7F1E1;
   --text-muted: rgba(255,255,255,0.45);
   --text-soft:  rgba(255,255,255,0.70);
   --border:     rgba(255,255,255,0.08);
   --glass-bg:   rgba(255,255,255,0.05);
   --glass-bg-2: rgba(255,255,255,0.08);
-  --grad:       linear-gradient(135deg, #C487F6 0%, #10B981 100%);
-  --grad-r:     linear-gradient(135deg, #10B981 0%, #C487F6 100%);
+  --grad:       linear-gradient(#04A781, #04A781);
+  --grad-r:     linear-gradient(#04A781, #04A781);
 
-  /* Internal app theme tokens. Public and admin surfaces keep the dark defaults. */
-  --app-bg: #0F172A;
-  --app-surface-solid: #1A2540;
-  --app-surface-rgb: 26,37,64;
-  --app-text: #FFFFFF;
-  --app-ink-rgb: 255,255,255;
-  --app-popover: rgba(15,23,42,0.97);
+  /* Tokens de la app (oscuro por defecto; las páginas públicas y el admin usan estos). */
+  --app-bg: #06182C;
+  --app-surface-solid: #0E2540;
+  --app-surface-rgb: 14,37,64;
+  --app-text: #F2F6F8;
+  --app-ink-rgb: 242,246,248;
+  --app-popover: rgba(6,24,44,0.97);
   --app-shadow: rgba(0,0,0,0.50);
-  --app-lila: #C487F6;
-  --app-green: #10B981;
+  /* Acento: enlaces, selección, pestaña activa. Botón principal: --app-btn. */
+  --app-accent: #5FD3B5;
+  --app-accent-rgb: 95,211,181;
+  --app-accent-soft: #B4EBDC;
+  --app-on-accent: #001A35;
+  --app-btn: #04A781;
+  --app-btn-hover: #05B98F;
+  --app-on-btn: #001A35;
+  --app-green: #3DCB9A;
+  --app-green-rgb: 61,203,154;
   --app-danger: #F87171;
-  --app-on-accent: #FFFFFF;
+  /* Compatibilidad: --app-lila quedó como alias del acento. */
+  --app-lila: var(--app-accent);
 }
 
 .app-theme-root {
@@ -76,24 +89,28 @@
 
 .app-theme-root[data-theme='light'] {
   color-scheme: light;
-  --app-bg: #F4F1EA;
+  --app-bg: #F3F6F5;
   --app-surface-solid: #FFFFFF;
   --app-surface-rgb: 255,255,255;
-  --app-text: #172033;
-  --app-ink-rgb: 23,32,51;
+  --app-text: #001A35;
+  --app-ink-rgb: 0,26,53;
   --app-popover: rgba(255,255,255,0.98);
-  --app-shadow: rgba(35,45,63,0.18);
-  --app-lila: #7B4FA5;
-  --app-green: #087A5B;
+  --app-shadow: rgba(0,26,53,0.14);
+  --app-accent: #007480;
+  --app-accent-rgb: 0,116,128;
+  --app-accent-soft: #005A63;
+  --app-on-accent: #FFFFFF;
+  --app-green: #04825F;
+  --app-green-rgb: 4,130,95;
   --app-danger: #C2414F;
 }
 
 html[data-app-theme='dark'] body {
-  background: #0F172A;
+  background: #06182C;
 }
 
 html[data-app-theme='light'] body {
-  background: #F4F1EA;
+  background: #F3F6F5;
 }
 * {
   box-sizing: border-box;
@@ -104,7 +121,7 @@ html[data-app-theme='light'] body {
 body {
   font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background: #0F172A;
+  background: #06182C;
   color: #fff;
 }
 
@@ -120,6 +137,6 @@ body {
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(196,135,246,0.3);
+  background: rgba(var(--app-accent-rgb),0.3);
   border-radius: 10px;
 }

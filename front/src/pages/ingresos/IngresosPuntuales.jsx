@@ -419,7 +419,7 @@ export default function IngresosPuntuales({ embedded = false }) {
                       type="checkbox"
                       checked={form.incluir_en_proyeccion}
                       onChange={(e) => setForm({ ...form, incluir_en_proyeccion: e.target.checked })}
-                      style={{ marginTop: 3, accentColor: 'var(--app-lila)' }}
+                      style={{ marginTop: 3, accentColor: 'var(--app-accent)' }}
                     />
                     <div>
                       <div className="form-modal-label" style={{ marginBottom: 4 }}>Usar en mi proyección conservadora</div>

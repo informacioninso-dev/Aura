@@ -533,7 +533,7 @@ const ResumenCategoriaRow = memo(function ResumenCategoriaRow({ cat, totalGastad
   const usoLimite = limite ? Math.round((cat.gasto / limite) * 100) : null
   const porcentajeMes = percentOf(cat.gasto, totalGastadoMes)
   const barColor = usoLimite == null
-    ? 'var(--app-lila)'
+    ? 'var(--app-accent)'
     : usoLimite >= 100
       ? 'var(--app-danger)'
       : usoLimite >= 75
@@ -688,9 +688,9 @@ const TarjetaCategoria = memo(function TarjetaCategoria({
             padding: '8px 0',
             fontSize: 12,
             fontWeight: 600,
-            color: limite ? 'rgba(var(--app-ink-rgb),0.38)' : 'var(--app-lila)',
-            background: limite ? 'rgba(var(--app-ink-rgb),0.04)' : 'rgba(196,135,246,0.08)',
-            border: limite ? '1px solid rgba(var(--app-ink-rgb),0.07)' : '1px dashed rgba(196,135,246,0.35)',
+            color: limite ? 'rgba(var(--app-ink-rgb),0.38)' : 'var(--app-accent)',
+            background: limite ? 'rgba(var(--app-ink-rgb),0.04)' : 'rgba(var(--app-accent-rgb),0.08)',
+            border: limite ? '1px solid rgba(var(--app-ink-rgb),0.07)' : '1px dashed rgba(var(--app-accent-rgb),0.35)',
             borderRadius: 10,
             cursor: 'pointer',
             transition: 'all 0.15s',

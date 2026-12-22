@@ -540,7 +540,7 @@ export default function GastosCorrientes({ embedded = false, tipoMonto = 'fijo',
                 <thead>
                   <tr>
                     <th style={{ width: 36, paddingRight: 0 }}>
-                      <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} style={{ cursor: 'pointer', accentColor: 'var(--app-lila)' }} />
+                      <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} style={{ cursor: 'pointer', accentColor: 'var(--app-accent)' }} />
                     </th>
                     {['Nombre', 'Categoría', esVariable ? 'Estimado' : 'Monto', 'Frecuencia', 'Desde', 'Hasta', 'Estado', ''].map((h) => <th key={h}>{h}</th>)}
                   </tr>
@@ -549,7 +549,7 @@ export default function GastosCorrientes({ embedded = false, tipoMonto = 'fijo',
                   {paginatedItems.map((item) => (
                     <tr key={item.id}>
                       <td style={{ width: 36, paddingRight: 0 }}>
-                        <input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => toggleSelect(item.id)} style={{ cursor: 'pointer', accentColor: 'var(--app-lila)' }} />
+                        <input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => toggleSelect(item.id)} style={{ cursor: 'pointer', accentColor: 'var(--app-accent)' }} />
                       </td>
                       <td style={{ fontWeight: 600 }}>
                         {item.descripcion}

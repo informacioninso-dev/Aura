@@ -34,7 +34,7 @@ function AppBootFallback() {
         display: 'grid',
         placeItems: 'center',
         padding: 24,
-        background: 'radial-gradient(circle at top, rgba(196,135,246,0.12), rgba(15,23,42,1) 45%)',
+        background: 'radial-gradient(circle at top, rgba(var(--app-accent-rgb),0.12), rgba(6,24,44,1) 45%)',
       }}
     >
       <div style={{ textAlign: 'center' }}>
@@ -44,7 +44,7 @@ function AppBootFallback() {
             height: 36,
             borderRadius: '50%',
             border: '3px solid rgba(255,255,255,0.16)',
-            borderTopColor: '#C487F6',
+            borderTopColor: 'var(--app-accent)',
             margin: '0 auto 10px',
             animation: 'app-loader-spin 0.8s linear infinite',
           }}

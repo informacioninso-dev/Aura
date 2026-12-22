@@ -515,7 +515,7 @@ export default function GastosVariables({ autoNew = false }) {
                   <thead>
                     <tr>
                       <th style={{ width: 36, paddingRight: 0 }}>
-                        <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} style={{ cursor: 'pointer', accentColor: 'var(--app-lila)' }} />
+                        <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} style={{ cursor: 'pointer', accentColor: 'var(--app-accent)' }} />
                       </th>
                       {['Gasto', 'Categoría', 'Este mes', 'Acción'].map((header) => (
                         <th key={header} className={header === 'Categoría' ? 'col-cat' : undefined}>{header}</th>
@@ -526,7 +526,7 @@ export default function GastosVariables({ autoNew = false }) {
                     {paginatedRows.map((fila) => (
                       <tr key={fila.id}>
                         <td style={{ width: 36, paddingRight: 0 }}>
-                          <input type="checkbox" checked={selectedIds.has(fila.id)} onChange={() => toggleSelect(fila.id)} style={{ cursor: 'pointer', accentColor: 'var(--app-lila)' }} />
+                          <input type="checkbox" checked={selectedIds.has(fila.id)} onChange={() => toggleSelect(fila.id)} style={{ cursor: 'pointer', accentColor: 'var(--app-accent)' }} />
                         </td>
                         <td style={{ fontWeight: 600 }}>{fila.descripcion}</td>
                         <td className="col-cat"><span className="badge badge-gray" style={{ textTransform: 'capitalize' }}>{fila.categoria}</span></td>

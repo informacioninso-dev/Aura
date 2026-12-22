@@ -369,7 +369,7 @@ export default function Ingresos({ embedded = false }) {
                 <thead>
                   <tr>
                     <th style={{ width: 36, paddingRight: 0 }}>
-                      <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} style={{ cursor: 'pointer', accentColor: 'var(--app-lila)' }} />
+                      <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} style={{ cursor: 'pointer', accentColor: 'var(--app-accent)' }} />
                     </th>
                     {['Nombre', 'Monto', 'Frecuencia', 'Desde', 'Hasta', 'Estado', ''].map((h) => (
                       <th key={h}>{h}</th>
@@ -380,7 +380,7 @@ export default function Ingresos({ embedded = false }) {
                   {paginatedItems.map((item) => (
                     <tr key={item.id}>
                       <td style={{ width: 36, paddingRight: 0 }}>
-                        <input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => toggleSelect(item.id)} style={{ cursor: 'pointer', accentColor: 'var(--app-lila)' }} />
+                        <input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => toggleSelect(item.id)} style={{ cursor: 'pointer', accentColor: 'var(--app-accent)' }} />
                       </td>
                       <td style={{ fontWeight: 600 }}>{item.descripcion}</td>
                       <td className="table-amount positive">${formatAmount(parseFloat(item.monto))}</td>

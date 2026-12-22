@@ -68,17 +68,17 @@ export default function NotificationBell() {
       <button
         onClick={() => setOpen(o => !o)}
         style={{
-          position: 'relative', background: open ? 'rgba(196,135,246,0.15)' : 'rgba(var(--app-ink-rgb),0.06)',
-          border: `1px solid ${open ? 'rgba(196,135,246,0.35)' : 'rgba(var(--app-ink-rgb),0.08)'}`,
+          position: 'relative', background: open ? 'rgba(var(--app-accent-rgb),0.15)' : 'rgba(var(--app-ink-rgb),0.06)',
+          border: `1px solid ${open ? 'rgba(var(--app-accent-rgb),0.35)' : 'rgba(var(--app-ink-rgb),0.08)'}`,
           borderRadius: 12, padding: '8px 10px', cursor: 'pointer',
-          color: noLeidas > 0 ? 'var(--app-lila)' : 'rgba(var(--app-ink-rgb),0.45)',
+          color: noLeidas > 0 ? 'var(--app-accent)' : 'rgba(var(--app-ink-rgb),0.45)',
           display: 'flex', alignItems: 'center', transition: 'all 0.15s',
         }}>
         <Bell size={18} />
         {noLeidas > 0 && (
           <span style={{
             position: 'absolute', top: 4, right: 4,
-            background: 'var(--app-danger)', color: 'var(--app-on-accent)', borderRadius: 99,
+            background: 'var(--app-danger)', color: '#FFFFFF', borderRadius: 99,
             fontSize: 10, fontWeight: 800, minWidth: 16, height: 16,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             padding: '0 3px',
@@ -91,7 +91,7 @@ export default function NotificationBell() {
       {open && (
         <div style={{
           position: 'absolute', right: 0, top: 'calc(100% + 8px)',
-          width: 320, background: 'var(--app-popover)', border: '1px solid rgba(196,135,246,0.20)',
+          width: 320, background: 'var(--app-popover)', border: '1px solid rgba(var(--app-accent-rgb),0.20)',
           borderRadius: 16, boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
           backdropFilter: 'blur(20px)', zIndex: 1000, overflow: 'hidden',
         }}>
@@ -99,7 +99,7 @@ export default function NotificationBell() {
             <span style={{ fontWeight: 700, fontSize: 14 }}>Notificaciones</span>
             {noLeidas > 0 && (
               <button onClick={marcarTodas}
-                style={{ background: 'none', border: 'none', color: 'var(--app-lila)', fontSize: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+                style={{ background: 'none', border: 'none', color: 'var(--app-accent)', fontSize: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
                 <CheckCheck size={14} /> Marcar todas como leídas
               </button>
             )}
@@ -118,7 +118,7 @@ export default function NotificationBell() {
                 style={{
                   width: '100%', border: 'none', color: 'inherit', font: 'inherit', textAlign: 'left',
                   padding: '12px 16px', borderBottom: '1px solid rgba(var(--app-ink-rgb),0.05)',
-                  background: n.leida ? 'transparent' : 'rgba(196,135,246,0.05)',
+                  background: n.leida ? 'transparent' : 'rgba(var(--app-accent-rgb),0.05)',
                   cursor: 'pointer',
                   transition: 'background 0.15s',
                 }}>
@@ -131,12 +131,12 @@ export default function NotificationBell() {
                       {n.titulo}
                     </p>
                     <p style={{ fontSize: 12, color: 'rgba(var(--app-ink-rgb),0.40)', lineHeight: 1.4 }}>{n.mensaje}</p>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 7, color: 'var(--app-lila)', fontSize: 11, fontWeight: 700 }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 7, color: 'var(--app-accent)', fontSize: 11, fontWeight: 700 }}>
                       Ver detalle <ArrowRight size={12} />
                     </span>
                   </div>
                   {!n.leida && (
-                    <div style={{ width: 7, height: 7, borderRadius: 99, background: 'var(--app-lila)', flexShrink: 0, marginTop: 4 }} />
+                    <div style={{ width: 7, height: 7, borderRadius: 99, background: 'var(--app-accent)', flexShrink: 0, marginTop: 4 }} />
                   )}
                 </div>
               </button>

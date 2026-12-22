@@ -277,7 +277,7 @@ export default function Importar() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {Object.entries(preview.mapa_columnas || {}).map(([campo, columna]) => (
               <span key={campo} className="badge badge-gray">
-                <span style={{ color: 'var(--app-lila)' }}>{campo}</span> {'<-'} {columna}
+                <span style={{ color: 'var(--app-accent)' }}>{campo}</span> {'<-'} {columna}
               </span>
             ))}
           </div>
@@ -296,14 +296,14 @@ export default function Importar() {
                 <button
                   type="button"
                   onClick={togglePaginaActual}
-                  style={{ fontSize: 12, color: 'var(--app-lila)', background: 'none', border: 'none', cursor: 'pointer' }}
+                  style={{ fontSize: 12, color: 'var(--app-accent)', background: 'none', border: 'none', cursor: 'pointer' }}
                 >
                   {visibleSelectedCount === visibleIndexes.length ? 'Deseleccionar página' : 'Seleccionar página'}
                 </button>
                 <button
                   type="button"
                   onClick={toggleTodo}
-                  style={{ fontSize: 12, color: 'var(--app-lila)', background: 'none', border: 'none', cursor: 'pointer' }}
+                  style={{ fontSize: 12, color: 'var(--app-accent)', background: 'none', border: 'none', cursor: 'pointer' }}
                 >
                   {seleccion.length === preview.filas_ok.length ? 'Deseleccionar todo' : 'Seleccionar todo'}
                 </button>
@@ -358,7 +358,7 @@ export default function Importar() {
                             type="checkbox"
                             checked={selected}
                             onChange={() => toggleFila(absoluteIndex)}
-                            style={{ accentColor: 'var(--app-lila)', cursor: 'pointer' }}
+                            style={{ accentColor: 'var(--app-accent)', cursor: 'pointer' }}
                           />
                         </td>
                         <td style={{ fontSize: 13 }}>{fila.fecha}</td>
@@ -443,8 +443,8 @@ export default function Importar() {
         onDrop={onDrop}
         onClick={() => inputRef.current?.click()}
         style={{
-          border: `2px dashed ${drag ? 'var(--app-lila)' : 'rgba(var(--app-ink-rgb),0.12)'}`,
-          background: drag ? 'rgba(196,135,246,0.06)' : 'rgba(var(--app-ink-rgb),0.02)',
+          border: `2px dashed ${drag ? 'var(--app-accent)' : 'rgba(var(--app-ink-rgb),0.12)'}`,
+          background: drag ? 'rgba(var(--app-accent-rgb),0.06)' : 'rgba(var(--app-ink-rgb),0.02)',
         }}
       >
         <input
@@ -462,7 +462,7 @@ export default function Importar() {
           </>
         ) : (
           <>
-            <Upload size={44} style={{ color: drag ? 'var(--app-lila)' : 'rgba(var(--app-ink-rgb),0.25)', marginBottom: 16 }} />
+            <Upload size={44} style={{ color: drag ? 'var(--app-accent)' : 'rgba(var(--app-ink-rgb),0.25)', marginBottom: 16 }} />
             <p style={{ fontWeight: 700, fontSize: 16, marginBottom: 6 }}>
               {drag ? 'Suelta aquí el archivo' : 'Arrastra tu archivo aquí'}
             </p>
@@ -491,7 +491,7 @@ export default function Importar() {
       <div className="responsive-grid-2">
         <div className="card" style={{ padding: 20 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-            <FileSpreadsheet size={18} style={{ color: 'var(--app-lila)' }} />
+            <FileSpreadsheet size={18} style={{ color: 'var(--app-accent)' }} />
             <span style={{ fontWeight: 700, fontSize: 14 }}>Formato esperado</span>
           </div>
 
@@ -509,7 +509,7 @@ export default function Importar() {
             { col: 'tipo_monto', desc: 'Para gastos que se repiten: "fijo" (mismo monto) o "variable" (cambia). Opcional.' },
           ].map((item) => (
             <div key={item.col} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-              <span style={{ fontWeight: 700, color: 'var(--app-lila)', minWidth: 90, fontSize: 12 }}>{item.col}</span>
+              <span style={{ fontWeight: 700, color: 'var(--app-accent)', minWidth: 90, fontSize: 12 }}>{item.col}</span>
               <span style={{ fontSize: 12, color: 'rgba(var(--app-ink-rgb),0.40)' }}>{item.desc}</span>
             </div>
           ))}
@@ -536,7 +536,7 @@ export default function Importar() {
               `Tu plan permite hasta ${formatNumber(maxFilasPlan)} filas por importación.`,
             ].map((text, index) => (
               <div key={`${index}-${text}`} style={{ display: 'flex', gap: 8, marginBottom: 7, alignItems: 'flex-start' }}>
-                <span style={{ color: 'var(--app-lila)', marginTop: 1 }}>·</span>
+                <span style={{ color: 'var(--app-accent)', marginTop: 1 }}>·</span>
                 <span style={{ fontSize: 12, color: 'rgba(var(--app-ink-rgb),0.45)' }}>{text}</span>
               </div>
             ))}
@@ -547,8 +547,8 @@ export default function Importar() {
               marginTop: 4,
               padding: '10px 14px',
               borderRadius: 10,
-              background: 'rgba(196,135,246,0.08)',
-              border: '1px solid rgba(196,135,246,0.20)',
+              background: 'rgba(var(--app-accent-rgb),0.08)',
+              border: '1px solid rgba(var(--app-accent-rgb),0.20)',
               fontSize: 12,
               color: 'rgba(var(--app-ink-rgb),0.55)',
             }}
@@ -566,10 +566,10 @@ export default function Importar() {
               justifyContent: 'center',
               gap: 8,
               padding: '11px 0',
-              border: '1.5px solid rgba(196,135,246,0.30)',
+              border: '1.5px solid rgba(var(--app-accent-rgb),0.30)',
               borderRadius: 12,
-              background: 'rgba(196,135,246,0.07)',
-              color: 'var(--app-lila)',
+              background: 'rgba(var(--app-accent-rgb),0.07)',
+              color: 'var(--app-accent)',
               fontSize: 13,
               fontWeight: 600,
               cursor: 'pointer',
@@ -583,9 +583,9 @@ export default function Importar() {
       </div>
 
       {esAsesor && (
-        <div className="card" style={{ padding: 20, marginTop: 16, border: '1px solid rgba(196,135,246,0.25)' }}>
+        <div className="card" style={{ padding: 20, marginTop: 16, border: '1px solid rgba(var(--app-accent-rgb),0.25)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, flexWrap: 'wrap' }}>
-            <span className="badge badge-gray" style={{ color: 'var(--app-lila)' }}>Asesor</span>
+            <span className="badge badge-gray" style={{ color: 'var(--app-accent)' }}>Asesor</span>
             <span style={{ fontWeight: 800, fontSize: 15 }}>Respaldo de cuenta completa</span>
           </div>
           <p style={{ fontSize: 13, color: 'rgba(var(--app-ink-rgb),0.5)', marginBottom: 14 }}>

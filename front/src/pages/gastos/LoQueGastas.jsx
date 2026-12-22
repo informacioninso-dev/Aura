@@ -21,9 +21,9 @@ const TIPOS = {
 // Opciones del selector "que quieres registrar" (clasifica por comportamiento).
 const CHOOSER = [
   { id: 'fijos',     icon: Home,       titulo: 'Gasto fijo',      desc: 'Se repite con el mismo valor. Ej: arriendo, seguro.', tint: '#4ADE80' },
-  { id: 'variables', icon: Activity,   titulo: 'Consumo variable', desc: 'Se repite, pero cambia. Puedes sumarlo varias veces en el mes.', tint: '#C487F6' },
+  { id: 'variables', icon: Activity,   titulo: 'Consumo variable', desc: 'Se repite, pero cambia. Puedes sumarlo varias veces en el mes.', tint: 'var(--app-accent)' },
   { id: 'puntuales', icon: Calendar,   titulo: 'Gasto puntual',   desc: 'Ocurre una sola vez. Ej: matricula, reparación.', tint: '#4ADE80' },
-  { id: 'cuotas',    icon: CreditCard, titulo: 'Gasto a cuotas',  desc: 'Lo pagarás en varios meses. Ej: electrodoméstico, préstamo.', tint: '#C487F6' },
+  { id: 'cuotas',    icon: CreditCard, titulo: 'Gasto a cuotas',  desc: 'Lo pagarás en varios meses. Ej: electrodoméstico, préstamo.', tint: 'var(--app-accent)' },
 ]
 
 function renderPanel(tab, autoNew) {

@@ -25,14 +25,14 @@ export default function SuperAdminLayout() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0F172A', fontFamily: "'Schibsted Grotesk', system-ui, sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: 'var(--app-bg)', fontFamily: "'Schibsted Grotesk', system-ui, sans-serif" }}>
       <header style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: '0 28px',
         height: 60,
-        background: 'rgba(26,37,64,0.85)',
+        background: 'rgba(var(--app-surface-rgb),0.85)',
         backdropFilter: 'blur(20px)',
         borderBottom: '1px solid rgba(255,255,255,0.06)',
         position: 'sticky',
@@ -44,8 +44,8 @@ export default function SuperAdminLayout() {
           <span style={{ fontWeight: 900, fontSize: 14, color: '#fff', letterSpacing: '0.06em' }}>AURA</span>
           <span style={{
             display: 'flex', alignItems: 'center', gap: 5,
-            background: 'rgba(196,135,246,0.12)', border: '1px solid rgba(196,135,246,0.25)',
-            borderRadius: 6, padding: '3px 9px', fontSize: 11, fontWeight: 600, color: '#C487F6',
+            background: 'rgba(var(--app-accent-rgb),0.12)', border: '1px solid rgba(var(--app-accent-rgb),0.25)',
+            borderRadius: 6, padding: '3px 9px', fontSize: 11, fontWeight: 600, color: 'var(--app-accent)',
           }}>
             <ShieldCheck size={12} strokeWidth={2.2} /> Super Admin
           </span>

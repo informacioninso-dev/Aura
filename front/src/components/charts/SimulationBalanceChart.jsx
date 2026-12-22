@@ -36,7 +36,7 @@ export default function SimulationBalanceChart({ data, decisionStartPoint, curre
           })}
         />
         <Tooltip
-          contentStyle={{ background: 'var(--app-popover)', border: '1px solid rgba(196,135,246,0.22)', borderRadius: 12 }}
+          contentStyle={{ background: 'var(--app-popover)', border: '1px solid rgba(var(--app-accent-rgb),0.22)', borderRadius: 12 }}
           labelStyle={{ color: 'var(--app-text)', fontWeight: 700 }}
           labelFormatter={(label) => `Al cerrar ${label}`}
           formatter={(value, name) => [formatValue(value), name]}

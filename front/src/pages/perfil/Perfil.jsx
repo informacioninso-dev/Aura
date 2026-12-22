@@ -163,7 +163,7 @@ export default function Perfil() {
       <div className="card" style={{ marginBottom: 18 }}>
         <div className="perfil-summary">
           <div className="perfil-avatar-shell">
-            <User size={24} style={{ color: 'var(--app-lila)' }} />
+            <User size={24} style={{ color: 'var(--app-accent)' }} />
           </div>
           <div className="perfil-summary-copy">
             <div className="perfil-summary-row">
@@ -176,7 +176,7 @@ export default function Perfil() {
 
         <FeedbackAlert type="error" message={error} />
         {ok && (
-          <div style={{ background: 'rgba(16,185,129,0.10)', border: '1px solid rgba(16,185,129,0.25)', color: 'var(--app-green)', borderRadius: 12, padding: '12px 16px', fontSize: 13, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ background: 'rgba(var(--app-green-rgb),0.10)', border: '1px solid rgba(var(--app-green-rgb),0.25)', color: 'var(--app-green)', borderRadius: 12, padding: '12px 16px', fontSize: 13, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
             <CheckCircle size={15} /> {ok}
           </div>
         )}

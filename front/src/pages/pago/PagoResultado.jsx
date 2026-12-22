@@ -45,7 +45,7 @@ export default function PagoResultado() {
       display: 'grid',
       placeItems: 'center',
       padding: 24,
-      background: 'radial-gradient(circle at top, rgba(196,135,246,0.12), rgba(15,23,42,1) 45%)',
+      background: 'var(--app-bg)',
     }}>
       <div style={{
         background: 'rgba(255,255,255,0.04)',
@@ -75,7 +75,7 @@ export default function PagoResultado() {
                 ¡Pago exitoso!
               </h2>
               <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 15, margin: 0 }}>
-                Tu plan <strong style={{ color: '#C487F6' }}>{planNombre}</strong> ya está activo.
+                Tu plan <strong style={{ color: 'var(--app-accent)' }}>{planNombre}</strong> ya está activo.
               </p>
             </div>
             <button className="btn-primary" style={{ width: '100%' }} onClick={() => navigate('/dashboard')}>

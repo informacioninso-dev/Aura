@@ -927,12 +927,12 @@ export default function Dashboard() {
     const gastoDisplay = point.is_real ? point.gasto_real : point.gasto_proj
 
     return (
-      <div style={{ background: 'var(--app-popover)', border: '1px solid rgba(196,135,246,0.2)', borderRadius: 12, padding: '10px 12px' }}>
+      <div style={{ background: 'var(--app-popover)', border: '1px solid rgba(var(--app-accent-rgb),0.2)', borderRadius: 12, padding: '10px 12px' }}>
         <div style={{ color: 'var(--app-text)', marginBottom: 6, fontWeight: 700 }}>
           {`${label} - ${point.is_real ? 'Real' : 'Proyectado'}`}
         </div>
         {advancedProjectionEnabled && point.gapAcumulado != null && (
-          <div style={{ color: 'var(--app-lila)', fontWeight: 700, marginBottom: 4 }}>
+          <div style={{ color: 'var(--app-accent)', fontWeight: 700, marginBottom: 4 }}>
             {`Saldo disponible: ${fmt(point.gapAcumulado)}`}
           </div>
         )}
@@ -1467,7 +1467,7 @@ export default function Dashboard() {
                         )}
                       </div>
                       <div className="dashboard-outlook-row">
-                        <strong className="dashboard-premium-stat-value" style={{ color: projectedGap >= 0 ? 'var(--app-lila)' : 'var(--app-danger)' }}>
+                        <strong className="dashboard-premium-stat-value" style={{ color: projectedGap >= 0 ? 'var(--app-accent)' : 'var(--app-danger)' }}>
                           {fmt(projectedGap)}
                         </strong>
                         {outlook.total > 0 && (

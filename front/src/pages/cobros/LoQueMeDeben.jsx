@@ -19,7 +19,7 @@ const DIRECTION_CONFIG = {
     headerTitle: 'Lo que me deben',
     headerSubtitle: 'Préstamos y favores que otras personas tienen pendientes contigo.',
     panelKpiLabel: 'Pendiente por cobrar',
-    panelAccent: 'var(--app-lila)',
+    panelAccent: 'var(--app-accent)',
     fetchError: 'No pudimos cargar lo que te deben.',
     pendingLabel: 'Te deben hoy',
     pendingValueClass: 'lila',

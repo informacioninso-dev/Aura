@@ -440,7 +440,7 @@ export default function GastosNoCorrientes({ embedded = false, autoNew = false }
                 <thead>
                   <tr>
                     <th style={{ width: 36, paddingRight: 0 }}>
-                      <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} style={{ cursor: 'pointer', accentColor: 'var(--app-lila)' }} />
+                      <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} style={{ cursor: 'pointer', accentColor: 'var(--app-accent)' }} />
                     </th>
                     {['Nombre', 'Categoría', 'Monto', 'Fecha', 'Notas', ''].map((h) => <th key={h}>{h}</th>)}
                   </tr>
@@ -449,7 +449,7 @@ export default function GastosNoCorrientes({ embedded = false, autoNew = false }
                   {paginatedItems.map((item) => (
                     <tr key={item.id}>
                       <td style={{ width: 36, paddingRight: 0 }}>
-                        <input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => toggleSelect(item.id)} style={{ cursor: 'pointer', accentColor: 'var(--app-lila)' }} />
+                        <input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => toggleSelect(item.id)} style={{ cursor: 'pointer', accentColor: 'var(--app-accent)' }} />
                       </td>
                       <td>
                         <div className="table-title-stack">
@@ -584,7 +584,7 @@ export default function GastosNoCorrientes({ embedded = false, autoNew = false }
                       type="checkbox"
                       checked={form.incluir_en_proyeccion}
                       onChange={(e) => setForm({ ...form, incluir_en_proyeccion: e.target.checked })}
-                      style={{ marginTop: 3, accentColor: 'var(--app-lila)' }}
+                      style={{ marginTop: 3, accentColor: 'var(--app-accent)' }}
                     />
                     <div>
                       <div className="form-modal-label" style={{ marginBottom: 4 }}>Usar en mi proyección conservadora</div>

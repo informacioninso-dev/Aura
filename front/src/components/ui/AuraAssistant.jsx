@@ -223,12 +223,12 @@ export default function AuraAssistant() {
           padding: '11px 18px',
           borderRadius: 999,
           border: 'none',
-          background: 'linear-gradient(135deg, var(--app-lila) 0%, #8B5CF6 100%)',
-          color: 'var(--app-on-accent)',
+          background: 'var(--app-btn)',
+          color: 'var(--app-on-btn)',
           fontWeight: 700,
           fontSize: 14,
           cursor: 'pointer',
-          boxShadow: '0 4px 20px rgba(196,135,246,0.45)',
+          boxShadow: '0 6px 18px rgba(0,26,53,0.25)',
         }}
         aria-label="Dile a Aura: registra un movimiento"
       >
@@ -250,7 +250,7 @@ export default function AuraAssistant() {
           <div style={{
             width: '100%', maxWidth: 480,
             background: 'var(--app-popover)',
-            border: '1px solid rgba(196,135,246,0.25)',
+            border: '1px solid rgba(var(--app-accent-rgb),0.25)',
             borderRadius: 20,
             padding: '24px 20px 20px',
             margin: '0 16px',
@@ -258,7 +258,7 @@ export default function AuraAssistant() {
             {/* Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Sparkles size={18} color="var(--app-lila)" />
+                <Sparkles size={18} color="var(--app-accent)" />
                 <span style={{ color: 'var(--app-text)', fontWeight: 700, fontSize: 16 }}>Dile a Aura</span>
               </div>
               <button onClick={cerrar} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(var(--app-ink-rgb),0.5)', padding: 4 }}>
@@ -301,7 +301,7 @@ export default function AuraAssistant() {
                   <button onClick={resetear} style={{ flex: 1, padding: '10px 0', borderRadius: 10, border: '1px solid rgba(var(--app-ink-rgb),0.15)', background: 'transparent', color: 'rgba(var(--app-ink-rgb),0.6)', fontWeight: 600, cursor: 'pointer', fontSize: 14 }}>
                     Volver
                   </button>
-                  <button onClick={confirmarLista} disabled={guardando} style={{ flex: 2, padding: '10px 0', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, var(--app-lila), #8B5CF6)', color: 'var(--app-on-accent)', fontWeight: 700, cursor: guardando ? 'not-allowed' : 'pointer', fontSize: 14, opacity: guardando ? 0.7 : 1 }}>
+                  <button onClick={confirmarLista} disabled={guardando} style={{ flex: 2, padding: '10px 0', borderRadius: 10, border: 'none', background: 'var(--app-btn)', color: 'var(--app-on-btn)', fontWeight: 700, cursor: guardando ? 'not-allowed' : 'pointer', fontSize: 14, opacity: guardando ? 0.7 : 1 }}>
                     {guardando ? 'Guardando...' : `Guardar los ${parsedList.length}`}
                   </button>
                 </div>
@@ -379,7 +379,7 @@ export default function AuraAssistant() {
                   <button onClick={resetear} style={{ flex: 1, padding: '10px 0', borderRadius: 10, border: '1px solid rgba(var(--app-ink-rgb),0.15)', background: 'transparent', color: 'rgba(var(--app-ink-rgb),0.6)', fontWeight: 600, cursor: 'pointer', fontSize: 14 }}>
                     Volver
                   </button>
-                  <button onClick={confirmar} disabled={guardando} style={{ flex: 2, padding: '10px 0', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, var(--app-lila), #8B5CF6)', color: 'var(--app-on-accent)', fontWeight: 700, cursor: guardando ? 'not-allowed' : 'pointer', fontSize: 14, opacity: guardando ? 0.7 : 1 }}>
+                  <button onClick={confirmar} disabled={guardando} style={{ flex: 2, padding: '10px 0', borderRadius: 10, border: 'none', background: 'var(--app-btn)', color: 'var(--app-on-btn)', fontWeight: 700, cursor: guardando ? 'not-allowed' : 'pointer', fontSize: 14, opacity: guardando ? 0.7 : 1 }}>
                     {guardando ? 'Guardando...' : 'Confirmar'}
                   </button>
                 </div>
@@ -411,10 +411,10 @@ export default function AuraAssistant() {
                     onClick={toggleMic}
                     style={{
                       position: 'absolute', right: 10, top: 10,
-                      background: escuchando ? 'rgba(248,113,113,0.2)' : 'rgba(196,135,246,0.15)',
-                      border: `1px solid ${escuchando ? 'rgba(248,113,113,0.4)' : 'rgba(196,135,246,0.3)'}`,
+                      background: escuchando ? 'rgba(248,113,113,0.2)' : 'rgba(var(--app-accent-rgb),0.15)',
+                      border: `1px solid ${escuchando ? 'rgba(248,113,113,0.4)' : 'rgba(var(--app-accent-rgb),0.3)'}`,
                       borderRadius: 8, padding: 6, cursor: 'pointer',
-                      color: escuchando ? 'var(--app-danger)' : 'var(--app-lila)',
+                      color: escuchando ? 'var(--app-danger)' : 'var(--app-accent)',
                     }}
                     title={escuchando ? 'Detener' : 'Hablar'}
                   >
@@ -422,7 +422,7 @@ export default function AuraAssistant() {
                   </button>
                 </div>
                 {escuchando && (
-                  <p style={{ color: 'var(--app-lila)', fontSize: 13, marginBottom: 10, textAlign: 'center' }}>Escuchando...</p>
+                  <p style={{ color: 'var(--app-accent)', fontSize: 13, marginBottom: 10, textAlign: 'center' }}>Escuchando...</p>
                 )}
                 {error && <p style={{ color: 'var(--app-danger)', fontSize: 13, marginBottom: 10 }}>{error}</p>}
                 <button
@@ -430,8 +430,8 @@ export default function AuraAssistant() {
                   disabled={!texto.trim() || cargando}
                   style={{
                     width: '100%', padding: '12px 0', borderRadius: 12, border: 'none',
-                    background: texto.trim() ? 'linear-gradient(135deg, var(--app-lila), #8B5CF6)' : 'rgba(var(--app-ink-rgb),0.08)',
-                    color: texto.trim() ? '#fff' : 'rgba(var(--app-ink-rgb),0.3)',
+                    background: texto.trim() ? 'var(--app-btn)' : 'rgba(var(--app-ink-rgb),0.08)',
+                    color: texto.trim() ? 'var(--app-on-btn)' : 'rgba(var(--app-ink-rgb),0.3)',
                     fontWeight: 700, fontSize: 15, cursor: texto.trim() && !cargando ? 'pointer' : 'not-allowed',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                   }}

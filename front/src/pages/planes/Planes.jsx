@@ -60,9 +60,9 @@ export default function Planes() {
                 key={plan.id}
                 style={{
                   background: esActual
-                    ? 'linear-gradient(135deg, rgba(196,135,246,0.15), rgba(var(--app-surface-rgb),0.95))'
+                    ? 'rgba(var(--app-accent-rgb),0.08)'
                     : 'rgba(var(--app-ink-rgb),0.04)',
-                  border: esActual ? '1.5px solid rgba(196,135,246,0.5)' : '1.5px solid rgba(var(--app-ink-rgb),0.08)',
+                  border: esActual ? '1.5px solid rgba(var(--app-accent-rgb),0.5)' : '1.5px solid rgba(var(--app-ink-rgb),0.08)',
                   borderRadius: 18,
                   padding: '28px 24px',
                   display: 'flex',
@@ -74,7 +74,7 @@ export default function Planes() {
                 {esActual && (
                   <div style={{
                     position: 'absolute', top: 14, right: 14,
-                    background: 'rgba(196,135,246,0.2)', color: 'var(--app-lila)',
+                    background: 'rgba(var(--app-accent-rgb),0.2)', color: 'var(--app-accent)',
                     fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20,
                     letterSpacing: '0.5px',
                   }}>
@@ -84,7 +84,7 @@ export default function Planes() {
 
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                    {!esGratis && <Zap size={16} color="var(--app-lila)" />}
+                    {!esGratis && <Zap size={16} color="var(--app-accent)" />}
                     <span style={{ fontSize: 18, fontWeight: 700, color: 'var(--app-text)' }}>{plan.name}</span>
                   </div>
                   {plan.description && (
@@ -120,7 +120,7 @@ export default function Planes() {
 
                     return (
                       <li key={feature.code} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'rgba(var(--app-ink-rgb),0.75)' }}>
-                        <CheckCircle2 size={14} color="var(--app-lila)" style={{ flexShrink: 0 }} />
+                        <CheckCircle2 size={14} color="var(--app-accent)" style={{ flexShrink: 0 }} />
                         {valor}
                       </li>
                     )

@@ -3,8 +3,8 @@ export default function FeedbackAlert({ type = 'error', message }) {
 
   const palette = type === 'success'
     ? {
-        bg: 'rgba(16,185,129,0.10)',
-        border: '1px solid rgba(16,185,129,0.25)',
+        bg: 'rgba(var(--app-green-rgb),0.10)',
+        border: '1px solid rgba(var(--app-green-rgb),0.25)',
         color: 'var(--app-green)',
       }
     : {

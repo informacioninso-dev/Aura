@@ -221,7 +221,7 @@ export default function Reporte() {
             <SummaryCard label="Ingresos" value={data.resumen.total_ingresos} color="var(--app-green)" prefix="$" />
             <SummaryCard label="Gastos" value={data.resumen.total_gastos} color="var(--app-danger)" prefix="$" />
             <SummaryCard label="Balance" value={data.resumen.balance} color={balanceColor} prefix="$" signed />
-            <SummaryCard label="Tasa de ahorro" value={data.resumen.tasa_ahorro} color="var(--app-lila)" suffix="%" />
+            <SummaryCard label="Tasa de ahorro" value={data.resumen.tasa_ahorro} color="var(--app-accent)" suffix="%" />
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginBottom: 28 }}>
@@ -239,7 +239,7 @@ export default function Reporte() {
                 {data.categorias.map((categoria) => {
                   const pct = categoria.pct_limite
                   const barColor = pct == null
-                    ? 'var(--app-lila)'
+                    ? 'var(--app-accent)'
                     : pct >= 100
                       ? 'var(--app-danger)'
                       : pct >= 75
