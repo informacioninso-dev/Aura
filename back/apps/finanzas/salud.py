@@ -189,7 +189,7 @@ def calcular_salud_financiera(usuario, anio, mes):
         {
             'clave': 'capacidad_pago',
             'label': 'Capacidad de pago',
-            'descripcion': 'Cuanto de tus ingresos se va en cuotas y deudas.',
+            'descripcion': 'Cuánto de tus ingresos se va en cuotas y deudas.',
             'puntaje': round(p_dti),
             'peso': PESO_DTI,
             'valor_pct': round(dti * 100, 1),
@@ -198,7 +198,7 @@ def calcular_salud_financiera(usuario, anio, mes):
         {
             'clave': 'ahorro',
             'label': 'Capacidad de ahorro',
-            'descripcion': 'Cuanto te queda cada mes despues de gastar.',
+            'descripcion': 'Cuánto te queda cada mes después de gastar.',
             'puntaje': round(p_ahorro),
             'peso': PESO_AHORRO,
             'valor_pct': round(tasa_ahorro * 100, 1),
@@ -207,7 +207,7 @@ def calcular_salud_financiera(usuario, anio, mes):
         {
             'clave': 'fondo_emergencia',
             'label': 'Fondo de emergencia',
-            'descripcion': 'Meses que aguantarias sin ingresos con lo ahorrado.',
+            'descripcion': 'Meses que aguantarías sin ingresos con lo ahorrado.',
             'puntaje': round(p_fondo),
             'peso': PESO_FONDO,
             'valor_meses': round(meses_fondo, 1),
@@ -216,7 +216,7 @@ def calcular_salud_financiera(usuario, anio, mes):
         {
             'clave': 'gastos_fijos',
             'label': 'Peso de gastos fijos',
-            'descripcion': 'Que tan comprometidos estan tus ingresos en gastos fijos.',
+            'descripcion': 'Qué tan comprometidos están tus ingresos en gastos fijos.',
             'puntaje': round(p_fijos),
             'peso': PESO_FIJOS,
             'valor_pct': round(ratio_fijos * 100, 1),
@@ -225,7 +225,7 @@ def calcular_salud_financiera(usuario, anio, mes):
         {
             'clave': 'consistencia',
             'label': 'Consistencia de flujo',
-            'descripcion': 'Cuantos de los ultimos meses cerraste sin numeros rojos.',
+            'descripcion': 'Cuántos de los últimos meses cerraste sin números rojos.',
             'puntaje': round(p_consistencia),
             'peso': PESO_CONSISTENCIA,
             'valor_texto': f'{positivos} de {meses_evaluados} meses',
@@ -253,9 +253,9 @@ def calcular_salud_financiera(usuario, anio, mes):
 CONSEJOS_POR_CLAVE = {
     'capacidad_pago': 'Tus cuotas se comen buena parte de tus ingresos. Evita nuevas compras a cuotas hasta terminar las actuales.',
     'ahorro': 'Casi no te queda margen al mes. Revisa tus gastos variables para poder ahorrar algo cada mes.',
-    'fondo_emergencia': 'Tu colchon es corto. Intenta juntar el equivalente a 3 meses de gastos poco a poco.',
-    'gastos_fijos': 'Tus gastos fijos pesan mucho. Renegocia o baja alguno para darte mas aire.',
-    'consistencia': 'Varios meses cerraron en rojo. Ajusta tu presupuesto para no gastar mas de lo que entra.',
+    'fondo_emergencia': 'Tu colchón es corto. Intenta juntar el equivalente a 3 meses de gastos poco a poco.',
+    'gastos_fijos': 'Tus gastos fijos pesan mucho. Renegocia o baja alguno para darte más aire.',
+    'consistencia': 'Varios meses cerraron en rojo. Ajusta tu presupuesto para no gastar más de lo que entra.',
 }
 
 
@@ -273,6 +273,6 @@ def _consejos(componentes):
     if not consejos:
         consejos.append({
             'clave': 'ok',
-            'texto': 'Vas muy bien. Manten tus habitos y sigue alimentando tu fondo de emergencia.',
+            'texto': 'Vas muy bien. Mantén tus hábitos y sigue alimentando tu fondo de emergencia.',
         })
     return consejos
