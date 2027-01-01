@@ -31,7 +31,10 @@ const DeleteAccount = lazy(() => import('./pages/legal/DeleteAccount'))
 const RUTAS_PUBLICAS = ['/', '/login', '/registro', '/forgot-password', '/reset-password', '/privacidad', '/terminos', '/eliminar-cuenta', '/pago/resultado']
 
 function AppBootFallback() {
-  const claro = RUTAS_PUBLICAS.includes(window.location.pathname) || getPreferredTheme() === 'light'
+  // En el prerender (Node) no hay window: ahí solo se arman páginas públicas, que son claras.
+  const claro = typeof window === 'undefined'
+    || RUTAS_PUBLICAS.includes(window.location.pathname)
+    || getPreferredTheme() === 'light'
   return (
     <div
       style={{
@@ -60,44 +63,53 @@ function AppBootFallback() {
   )
 }
 
+// Rutas sin el router: el navegador usa BrowserRouter (App) y el prerender del
+// build (entry-server.jsx) usa StaticRouter con este mismo árbol, para que el
+// HTML estático y el de React coincidan al hidratar.
+export function AppRoutes() {
+  return (
+    <AuthProvider>
+      <Suspense fallback={<AppBootFallback />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Registro />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/privacidad" element={<PrivacyNotice />} />
+          <Route path="/terminos" element={<TermsOfUse />} />
+          <Route path="/eliminar-cuenta" element={<DeleteAccount />} />
+          <Route element={<AppLayout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/ingresos" element={<LoQueGanas />} />
+            <Route path="/cuentas-personas" element={<CuentasPersonas />} />
+            <Route path="/lo-que-me-deben" element={<Navigate to="/cuentas-personas?tab=me_deben" replace />} />
+            <Route path="/ingresos-puntuales" element={<Navigate to="/ingresos?tab=puntuales" replace />} />
+            <Route path="/gastos" element={<LoQueGastas />} />
+            <Route path="/gastos-corrientes" element={<Navigate to="/gastos?tab=fijos" replace />} />
+            <Route path="/gastos-no-corrientes" element={<Navigate to="/gastos?tab=puntuales" replace />} />
+            <Route path="/diferidos" element={<Diferidos />} />
+            <Route path="/simulador" element={<Simulador />} />
+            <Route path="/presupuesto" element={<Presupuesto />} />
+            <Route path="/importar" element={<Importar />} />
+            <Route path="/perfil" element={<Perfil />} />
+            <Route path="/planes" element={<Planes />} />
+          </Route>
+          <Route element={<SuperAdminLayout />}>
+            <Route path="/superadmin" element={<SuperAdmin />} />
+          </Route>
+          <Route path="/pago/resultado" element={<PagoResultado />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </AuthProvider>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <Suspense fallback={<AppBootFallback />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/registro" element={<Registro />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
-            <Route path="/privacidad" element={<PrivacyNotice />} />
-            <Route path="/terminos" element={<TermsOfUse />} />
-            <Route path="/eliminar-cuenta" element={<DeleteAccount />} />
-            <Route element={<AppLayout />}>
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/ingresos" element={<LoQueGanas />} />
-              <Route path="/cuentas-personas" element={<CuentasPersonas />} />
-              <Route path="/lo-que-me-deben" element={<Navigate to="/cuentas-personas?tab=me_deben" replace />} />
-              <Route path="/ingresos-puntuales" element={<Navigate to="/ingresos?tab=puntuales" replace />} />
-              <Route path="/gastos" element={<LoQueGastas />} />
-              <Route path="/gastos-corrientes" element={<Navigate to="/gastos?tab=fijos" replace />} />
-              <Route path="/gastos-no-corrientes" element={<Navigate to="/gastos?tab=puntuales" replace />} />
-              <Route path="/diferidos" element={<Diferidos />} />
-              <Route path="/simulador" element={<Simulador />} />
-              <Route path="/presupuesto" element={<Presupuesto />} />
-              <Route path="/importar" element={<Importar />} />
-              <Route path="/perfil" element={<Perfil />} />
-              <Route path="/planes" element={<Planes />} />
-            </Route>
-            <Route element={<SuperAdminLayout />}>
-              <Route path="/superadmin" element={<SuperAdmin />} />
-            </Route>
-            <Route path="/pago/resultado" element={<PagoResultado />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </AuthProvider>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

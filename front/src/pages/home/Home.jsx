@@ -20,10 +20,13 @@ import {
   Users,
   Wallet,
 } from 'lucide-react'
+import { useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router'
 
 import BrandMark from '../../components/brand/BrandMark'
 import { useAuth } from '../../context/useAuth'
+import { ORGANIZACION, PRECIO_PRO, PREGUNTAS_FRECUENTES } from '../../seo/contenido'
+import { usePageMeta } from '../../seo/usePageMeta'
 import './Home.css'
 
 const preguntas = [
@@ -58,7 +61,7 @@ const pricingPlans = [
   {
     name: 'Pro',
     desc: 'Para ver cómo vienen tus próximos años.',
-    price: '$2.99',
+    price: `$${PRECIO_PRO}`,
     period: '/ mes',
     featured: true,
     features: [
@@ -90,13 +93,37 @@ function saludo(hora) {
   return 'Buenas noches'
 }
 
+// La landing llega prerenderizada (scripts/prerender.mjs) con la fecha del
+// build en data-prerender. El primer render del navegador tiene que dibujar lo
+// mismo que ese HTML, o React lo descarta: se usa el día 15 de ese mes a
+// mediodía UTC (mismo mes en cualquier zona horaria) y un saludo neutro. Al
+// montar pasa a la fecha y la hora reales del visitante.
+function fechaDelPrerender() {
+  const iso = (typeof document !== 'undefined' && document.getElementById('root')?.dataset.prerender)
+    || globalThis.__AURA_FECHA_PRERENDER__
+  if (!iso) return null
+  const f = new Date(iso)
+  return new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 15, 12))
+}
+
+const sinSuscripcion = () => () => {}
+
+function useHoy() {
+  // false en el prerender y en el primer render de la hidratación; true después.
+  const hidratado = useSyncExternalStore(sinSuscripcion, () => true, () => false)
+  const [inicial] = useState(fechaDelPrerender)
+  const [ahora] = useState(() => new Date())
+  if (hidratado || !inicial) return { fecha: ahora, real: true }
+  return { fecha: inicial, real: false }
+}
+
 /**
  * Pantalla "Mi dinero" de la app móvil, copiada de DashboardScreen.jsx (textos,
  * orden y colores de Aura_mobile/src/theme/theme.js). Los montos son los de la
  * cuenta de prueba (sembrar_cuenta_demo): sueldo 1,200 y gastos 812.40.
  * Si cambia esa pantalla en la app, actualizar esta copia.
  */
-function AppPhone({ hoy }) {
+function AppPhone({ hoy, horaReal }) {
   const mes = `${capitalizar(MESES[hoy.getMonth()].slice(0, 3))} ${String(hoy.getFullYear()).slice(2)}`
   const mesCierre = MESES[(hoy.getMonth() + 6) % 12]
   return (
@@ -106,7 +133,7 @@ function AppPhone({ hoy }) {
         <div className="ap-content">
           <div className="ap-header">
             <div>
-              <strong className="ap-greeting">{saludo(hoy.getHours())}, Andrea</strong>
+              <strong className="ap-greeting">{horaReal ? saludo(hoy.getHours()) : 'Hola'}, Andrea</strong>
               <span className="ap-chip"><i className="ap-chip-dot" /><b>74</b><em>Saludable</em></span>
             </div>
             <span className="ap-bell"><Bell size={16} /></span>
@@ -175,6 +202,7 @@ function AppPhone({ hoy }) {
 
 export default function Home() {
   const { user } = useAuth()
+  usePageMeta()
   const isLoggedIn = Boolean(user)
   const primaryTarget = isLoggedIn ? '/dashboard' : '/registro'
   const primaryLabel = isLoggedIn ? 'Ir a mi dinero' : 'Crear cuenta gratis'
@@ -183,7 +211,7 @@ export default function Home() {
   const simulatorTarget = isLoggedIn ? '/simulador' : '/registro'
   const logoTarget = isLoggedIn ? '/dashboard' : '/'
   // Fechas del ejemplo relativas a hoy: un mes fijo escrito a mano envejece.
-  const hoy = new Date()
+  const { fecha: hoy, real: horaReal } = useHoy()
   const mesSaldoMasBajo = MESES[(hoy.getMonth() + 4) % 12]
 
   return (
@@ -199,6 +227,7 @@ export default function Home() {
             <a href="#fortalezas">Qué hace</a>
             <a href="#como-funciona">Cómo funciona</a>
             <a href="#planes">Planes</a>
+            <a href="#preguntas">Preguntas</a>
           </div>
 
           <div className="home-nav-actions">
@@ -228,7 +257,7 @@ export default function Home() {
 
           <div className="home-hero-visual">
             <div className="home-hero-block" aria-hidden="true" />
-            <AppPhone hoy={hoy} />
+            <AppPhone hoy={hoy} horaReal={horaReal} />
           </div>
         </section>
 
@@ -321,6 +350,25 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section id="preguntas" className="home-faq">
+          <div className="home-inner">
+            <div className="home-heading">
+              <h2>Preguntas frecuentes</h2>
+            </div>
+            <div className="home-faq-list">
+              {PREGUNTAS_FRECUENTES.map((item) => (
+                <details key={item.pregunta} className="home-faq-item">
+                  <summary>
+                    <h3>{item.pregunta}</h3>
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
+                  <p>{item.respuesta}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="home-footer">
@@ -335,7 +383,10 @@ export default function Home() {
             <Link to="/terminos">Términos</Link>
             <Link to="/eliminar-cuenta">Eliminar cuenta</Link>
           </span>
-          <span>© {hoy.getFullYear()} Aura · BINNSO</span>
+          <span>
+            © {hoy.getFullYear()} Aura · Hecho en Ecuador por <a href={ORGANIZACION.url}>BINNSO</a> ·{' '}
+            <a href={`mailto:${ORGANIZACION.correo}`}>{ORGANIZACION.correo}</a>
+          </span>
         </div>
       </footer>
     </div>

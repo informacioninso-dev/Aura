@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
+    // El manifiesto lo lee scripts/prerender.mjs para precargar el CSS de cada página pública.
+    build: { manifest: true },
     server: {
       proxy: {
         '/api': {

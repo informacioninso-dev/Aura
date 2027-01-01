@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router'
 
 import BrandMark from '../../components/brand/BrandMark'
+import { usePageMeta } from '../../seo/usePageMeta'
 import './legal.css'
 
 export const LEGAL_VERSION = '2026-07-26'
@@ -10,6 +11,7 @@ export const LEGAL_OPERATOR = 'Binnso'
 export const LEGAL_EMAIL = 'info@binnso.com'
 
 export default function LegalShell({ title, summary, children }) {
+  usePageMeta()
   return (
     <main className="legal-page">
       <header className="legal-nav">

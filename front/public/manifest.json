@@ -1,13 +1,13 @@
 {
-  "name": "Aura | Ordena tus finanzas",
+  "name": "Aura: finanzas personales",
   "short_name": "Aura",
-  "description": "Entiende a donde se va tu plata, proyecta tus proximos meses y simula cuotas antes de comprometerte.",
+  "description": "Mira cuánto te queda este mes, cómo vienen tus próximos meses y simula una compra o un préstamo antes de decidir.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#C487F6",
-  "background_color": "#0F172A",
+  "theme_color": "#001A35",
+  "background_color": "#06182C",
   "icons": [
     {
       "src": "/icon-192.png",

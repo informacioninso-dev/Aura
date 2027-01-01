@@ -19,77 +19,31 @@
 
     <!-- Theme -->
     <meta name="theme-color" content="#001A35" />
-    <meta name="msapplication-TileColor" content="#0F172A" />
+    <meta name="msapplication-TileColor" content="#001A35" />
 
     <!-- SEO -->
-    <title>Aura | Mira hasta dónde llega tu plata</title>
-    <meta name="description" content="Aura te muestra cuánto te queda este mes, estima cómo vienen tus próximos meses y compara tu saldo con y sin una compra antes de decidir." />
+    <title>Aura: app de finanzas personales para saber si te alcanza</title>
+    <meta name="description" content="App de finanzas personales hecha en Ecuador: mira cuánto te queda este mes, cómo vienen tus próximos meses y simula una compra o un préstamo antes de decidir." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://aura.binnso.com/" />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Aura | Mira hasta dónde llega tu plata" />
-    <meta property="og:description" content="Cuánto te queda, cómo vienen tus próximos meses y qué pasa con tu saldo si haces esa compra." />
+    <meta property="og:site_name" content="Aura" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:title" content="Aura: app de finanzas personales para saber si te alcanza" />
+    <meta property="og:description" content="Mira cuánto te queda este mes, cómo vienen tus próximos meses y qué pasa con tu saldo si haces esa compra." />
     <meta property="og:url" content="https://aura.binnso.com/" />
-    <meta property="og:image" content="https://aura.binnso.com/logo.webp" />
+    <meta property="og:image" content="https://aura.binnso.com/og-aura.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aura, app de finanzas personales: la pantalla Mi dinero en un teléfono" />
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aura | Mira hasta dónde llega tu plata" />
-    <meta name="twitter:description" content="Cuánto te queda, cómo vienen tus próximos meses y qué pasa con tu saldo si haces esa compra." />
-    <meta name="twitter:image" content="https://aura.binnso.com/logo.webp" />
-    <!-- Datos estructurados. Al publicar la app en Google Play, sumar "Android" a operatingSystem. -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Aura",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Web",
-        "url": "https://aura.binnso.com/",
-        "description": "Aura te muestra cuánto te queda este mes, estima tu saldo de los próximos meses, marca los que cerrarían en negativo y simula una compra o un préstamo antes de decidir.",
-        "inLanguage": "es",
-        "offers": [
-          { "@type": "Offer", "name": "Gratis", "price": "0", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "Pro", "price": "2.99", "priceCurrency": "USD" }
-        ],
-        "featureList": [
-          "Proyección de tu saldo mes a mes",
-          "Simulador de compras y préstamos",
-          "Aviso de meses en negativo",
-          "Gastos fijos, variables, puntuales y a cuotas",
-          "Puntaje de salud financiera (Pro)",
-          "Registro por voz o texto"
-        ]
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Qué es Aura?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Una app de finanzas personales que te muestra cuánto te queda este mes, estima cómo vienen tus próximos meses y te deja simular una compra antes de decidir." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Puedo simular una compra o un préstamo antes de decidir?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. El simulador compara tu saldo futuro con y sin la decisión, para que veas si te alcanza antes de gastar." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuánto cuesta Aura?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Hay un plan Gratis para registrar tus ingresos y gastos, usar el simulador y ver cómo cierra el próximo mes, y un plan Pro de 2,99 USD al mes que proyecta hasta 40 años y suma el puntaje de salud financiera." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Aura mueve mi dinero o se conecta a mi banco?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Aura solo usa lo que tú registras o importas para hacer las cuentas. No presta, no paga y no mueve dinero." }
-          }
-        ]
-      }
-    </script>
+    <meta name="twitter:title" content="Aura: app de finanzas personales para saber si te alcanza" />
+    <meta name="twitter:description" content="Mira cuánto te queda este mes, cómo vienen tus próximos meses y qué pasa con tu saldo si haces esa compra." />
+    <meta name="twitter:image" content="https://aura.binnso.com/og-aura.png" />
+    <!-- Título, descripción, canonical y datos estructurados de cada página pública los pone
+         scripts/prerender.mjs en el build (fuente: src/seo/contenido.js). -->
   </head>
   <body>
     <div id="root">
