@@ -805,6 +805,21 @@ export default function Dashboard() {
     return { total: proyectados.length, enRojo, enPositivo: proyectados.length - enRojo.length }
   }
 
+  // Mes con el saldo más alto y más bajo dentro del mismo horizonte proyectado.
+  // El más bajo importa más: aunque el año cierre bien, puede haber un mes en
+  // que casi te quedas sin plata. Con empate gana el mes más cercano.
+  function computeExtremes() {
+    const proyectados = chartSeries.filter((point) => !point.is_real && point.gapAcumulado != null)
+    if (!proyectados.length) return null
+    let alto = proyectados[0]
+    let bajo = proyectados[0]
+    for (const point of proyectados) {
+      if (Number(point.gapAcumulado) > Number(alto.gapAcumulado)) alto = point
+      if (Number(point.gapAcumulado) < Number(bajo.gapAcumulado)) bajo = point
+    }
+    return { alto, bajo, total: proyectados.length }
+  }
+
   // Toggle + detalle mes a mes de los meses en rojo (detras de "ver mas").
   function renderOutlookDetail(enRojo) {
     if (!enRojo.length) return null
@@ -1519,6 +1534,35 @@ export default function Dashboard() {
                         : 'Promedio de tu historial'}
                   </span>
                 </div>
+                {(() => {
+                  const extremos = computeExtremes()
+                  if (!extremos) return null
+                  const { alto, bajo, total } = extremos
+                  const mismoMes = alto.month === bajo.month
+                  const fila = (k, point) => (
+                    <div className="dashboard-extremes-row">
+                      <span className="dashboard-extremes-k">{k}</span>
+                      <span className="dashboard-extremes-v">
+                        <strong className={Number(point.gapAcumulado) < 0 ? 'neg' : ''}>{fmt(point.gapAcumulado)}</strong>
+                        <span className="dashboard-extremes-month">{point.label}</span>
+                      </span>
+                    </div>
+                  )
+                  return (
+                    <div className="dashboard-premium-stat dashboard-premium-stat-extremes">
+                      <span className="dashboard-premium-stat-label">Tu mes más alto y más bajo</span>
+                      {mismoMes ? fila('Saldo', alto) : (
+                        <>
+                          {fila('Más alto', alto)}
+                          {fila('Más bajo', bajo)}
+                        </>
+                      )}
+                      <span className="dashboard-chart-note">
+                        {total === 1 ? 'En el próximo mes' : `Dentro de los próximos ${total} meses`}
+                      </span>
+                    </div>
+                  )
+                })()}
               </div>
             )
           })()}

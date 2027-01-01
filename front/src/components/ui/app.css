@@ -2722,6 +2722,34 @@
 .dashboard-outlook-pill.neg { color: var(--app-danger); }
 .dashboard-outlook-pill.zero { color: rgba(var(--app-ink-rgb),0.38); font-weight: 700; }
 
+/* Card "Tu mes más alto y más bajo": una fila por extremo, monto y mes a la derecha. */
+.dashboard-extremes-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dashboard-extremes-k {
+  font-size: 13px;
+  color: rgba(var(--app-ink-rgb),0.55);
+}
+.dashboard-extremes-v {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+.dashboard-extremes-v strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+.dashboard-extremes-v strong.neg { color: var(--app-danger); }
+.dashboard-extremes-month {
+  font-size: 12px;
+  color: rgba(var(--app-ink-rgb),0.42);
+}
+
 /* Detalle mes a mes (detras de "ver mas"), embebido en la card. */
 .dashboard-outlook {
   display: flex;
@@ -4015,7 +4043,8 @@
   .dashboard-premium-meta {
     grid-template-columns: 1fr 1fr;
   }
-  .dashboard-premium-meta .dashboard-premium-stat:first-child {
+  .dashboard-premium-meta .dashboard-premium-stat:first-child,
+  .dashboard-premium-meta .dashboard-premium-stat-extremes {
     grid-column: 1 / -1;
   }
   .dashboard-saldo-card {
