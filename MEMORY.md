@@ -15,6 +15,7 @@ Monorepo:
 - DB: PostgreSQL (`aura`).
 - IA asistente (texto/voz): **Groq** (`GROQ_API_KEY` en `.env`).
 - Email: Resend. Planes Free/Pro con features en `back/apps/usuarios/plans.py`.
+- Pagos: **PayPhone** (`back/apps/usuarios/payphone.py`, `IniciarPagoView`). El precio sale de `Plan.precio_mensual` en la base (si es 0, responde "Este plan no requiere pago"). ⚠️ **A 2027-01-01 prod NO tiene `PAYPHONE_TOKEN` ni `PAYPHONE_APP_ID` en `back/.env`**: nunca se cobró un Pro (0 pagos; los Pro son asesor/cortesía o asignados a mano). Hasta cargarlos, comprar Pro falla.
 
 ## 3. Entorno local
 - Backend: `Python312/python.exe manage.py runserver 8011 --noreload` desde `back/`. **Reiniciar a mano** tras cambios de modelo/serializer/views (`--noreload`).
@@ -71,6 +72,7 @@ npm install --no-audit --no-fund && NODE_OPTIONS="--max-old-space-size=512" npm 
 - **Landing y ficha de tiendas sin texto de IA → skill `landing-aura`** (`.claude/skills/landing-aura/SKILL.md`): frases y patrones prohibidos, promesas solo de lo que está en el código y revisión final de 7 puntos. **Lo que la landing dice de cada plan se verifica en el backend** (`plans.py`, migraciones `seed_*`, `FREE_FUTURE_MONTHS`), no de memoria: la landing seguía prometiendo "Proyección de 6 meses" en Gratis y "cuentas con personas" como Pro (es de todos). `index.html` también lleva tildes: es lo que muestra Google.
 
 ## 6. Novedades (changelog — agregar arriba)
+- **2027-01-01** — Precio de Pro en prod: de $0.00 a **$2.99** (estaba en cero y nadie podía comprarlo). Falta configurar PayPhone en el server (ver §2). Prod: 12 usuarios, 5 con Pro sin fecha de fin (2 asesor, 1 cortesía = cuenta de revisión de tiendas, 2 "pago" asignados a mano, uno staff).
 - **2027-01-01** — **SEO fase 1 publicada**: landing y legales prerenderizadas (Google y las IAs leen el texto sin JS: de ~40 a ~750 palabras en la portada), título "Aura: app de finanzas personales para saber si te alcanza", preguntas frecuentes visibles en la landing (y en JSON-LD), pie con BINNSO y correo, imagen para compartir `og-aura.png` (1200×630), sitemap generado en cada build, 404 reales y `manifest.json` con la paleta del logo.
 - **2027-01-01** — **Auditoría SEO y GEO** en `docs/seo-geo-auditoria.md`: una sola URL indexable (todas las rutas sirven el mismo HTML con `canonical` a `/`), soft 404 en cualquier ruta, las IAs solo ven el `<noscript>` (la landing se arma con JS), FAQ en JSON-LD sin FAQ visible, título sin "app de finanzas personales" (el nombre Aura compite con Aura Finance, Auri, Aurio). La competencia rankea con guías comparativas por país y calculadoras (Piggy, Jackito, Hacé Cuentas). Plan en 3 fases. Tarjeta del mes más alto y más bajo publicada en prod.
 - **2027-01-01** — Web, "Proyección mensual": tarjeta nueva **"Tu mes más alto y más bajo"** (saldo de cierre más alto y más bajo entre los meses proyectados del plazo elegido, con el mes; el más bajo en rojo si es negativo). Solo front (`computeExtremes` en `Dashboard.jsx`), los datos ya venían. Falta llevarlo a la app móvil.
